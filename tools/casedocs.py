@@ -6,7 +6,7 @@ def table(cols,rows):
     return f'<table class="papertable"><thead><tr>{head}</tr></thead><tbody>'+"".join("<tr{0}>{1}</tr>".format(' class="int"' if r[0]=="INT" else "","".join((f'<th scope="row">{c}</th>' if k==0 else f"<td>{c}</td>") for k,c in enumerate(r[1:] if r[0]=="INT" else r))) for r in rows)+"</tbody></table>"
 def facts(rows): return '<dl class="facts">'+"".join("<div{0}><dt>{1}</dt><dd>{2}</dd></div>".format(' class="int"' if r[0]=="INT" else "",*(r[1:] if r[0]=="INT" else r)) for r in rows)+"</dl>"
 def docs(v,R): return {
-"hollis-gap":("background",v("Posted timetable","The last timetable"),v("Copied from the notice board in the station. Fall 1957.","Copied from the notice board in the station. Fall 1957. The board has been dusted every evening since."),
+"hollis-gap":("background",v("Posted timetable","The last timetable"),v("Copied from the bulletin board in the station. Fall 1957.","Copied from the bulletin board in the station. Fall 1957. The board has been dusted every evening since."),
  table(("Departs","Train to","Days"),[
   ("6:52 a.m.","Crosby Falls","Weekdays"),
   ("8:15 a.m.","Weller","Daily"),

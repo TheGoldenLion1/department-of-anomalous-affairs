@@ -111,7 +111,7 @@ input[type=search],select{display:block;width:100%;margin-top:.35rem;font:inheri
 .doc summary{cursor:pointer;padding:1rem 0;list-style-position:outside;margin-left:1.2rem}
 .doc summary b{font-size:1.06rem}
 .doc summary .meta{display:block}
-.doc>div{background:var(--panel);padding:1.25rem 1.5rem;margin-bottom:1.5rem;border-radius:4px}
+.doc>div{padding:0 0 1.25rem 1.2rem}
 .bar{forced-color-adjust:none;background:#111;color:transparent;user-select:none;border-radius:1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .reveal{color:var(--accent);font-weight:600}
 
@@ -292,7 +292,7 @@ mark{background:#f6e3b8;color:#17212b;padding:0 .1em}
 .sidelist{list-style:none;margin:0;padding:0}
 .sidelist li{padding:.7rem 0;border-top:1px solid var(--line);line-height:1.45}
 .sidelist .meta{display:inline-block;margin-top:.15rem}
-@media(min-width:46rem){.officehead .wrap{grid-template-columns:1fr auto}.officehead img{display:block}.office-main .rows>li{grid-template-columns:11rem 1fr}}
+@media(min-width:46rem){.officehead .wrap{grid-template-columns:1fr auto}.officehead img{display:block}.office-main .rows>li{grid-template-columns:13.5rem 1fr}}
 @media(min-width:56rem){
   .office{grid-template-columns:minmax(0,1fr) 19rem;grid-template-rows:auto 1fr}
   .glance{grid-column:2}
@@ -571,7 +571,7 @@ html:not(.js) .nudge{display:none}
   .pagehead,.hero{border-top:2px solid #000!important;border-bottom:2px solid #000!important}
   section{padding-block:1rem}
   .office{display:block}
-  .panel,.doc>div{border:1px solid #999;padding:.75rem 1rem;margin-block:1rem}
+  .panel{border:1px solid #999;padding:.75rem 1rem;margin-block:1rem}
   .doc summary{list-style:none;margin-left:0}
   .marking,.marking p,[data-view=cleared] .marking p:first-child,.status,.tag,[data-view=cleared] :is(p.status,.tag.on){background:none!important;color:#000!important;border-color:#000!important}
   th,td{background:none!important;color:#000!important}

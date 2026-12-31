@@ -14,8 +14,8 @@ def extras(v):
 "director":director(v),
 "field-operations":dict(
   bio=bio_section("About the Director",[
-    v("Ray Dufresne began as a park ranger and joined Field Operations in 1988. The appointment as Director followed in 2009.","Ray Dufresne was named in the Harrow Basin recording in 1962, at the age of five, and joined the Department in 1988 after finding Edith Sorrel’s compass."),
-    v("Director Dufresne continues to inspect Department sites in person.","Director Dufresne has listened to tape 6 once. The voice pronounced the name correctly. New colleagues rarely do.")]),
+    v("Ray Dufresne began as a park ranger, joined Field Operations in 1988 and became its Director in 2009.","Ray Dufresne was named in the Harrow Basin recording in 1962, at the age of five, and joined the Department in 1988 after finding Edith Sorrel’s compass."),
+    v("Dufresne still inspects sites in person and carries a ranger’s notebook on every visit.","Director Dufresne has listened to tape 6 once. The voice pronounced the name correctly. New colleagues rarely do.")]),
   more=table(v("Rules for visitors","Rules for visitors, and why they were added"),[
     ("Leave before dusk",v("Uneven ground, loose rock and drop-offs are difficult to see in low light. Visitors should plan to be back at their vehicles at least 30 minutes before sunset. Closing times are posted at each entrance.","Added in 2003, after a party of fourteen walked to an overlook at dusk and came back as fifteen. All fifteen had tickets, and all fifteen were missed at home.")),
     ("Do not measure caves",v("Tape measures, laser devices and measuring apps can disturb roosting bats. They are not permitted in any cave managed by the Department. Depths are listed on posted signs where available.","Added in 1974. The cave had grown a little for each measurement. The last person to take one is still on the other end of the line.")),
@@ -31,7 +31,7 @@ def extras(v):
 "recovery-and-collections":dict(
   bio=bio_section("About the Director",[
     v("Harold Pruitt was appointed Director in 1998, after a career caring for museum collections.","Harold Pruitt was appointed Director in 1998 and has been present every day since."),
-    v("Director Pruitt is known for an excellent attendance record.","Director Pruitt was late once, in 1999. The inventory that morning was one item short. The item was found in the passenger seat of Pruitt’s car, with the seat belt fastened.")]),
+    v("In all that time, Pruitt has hardly missed a morning.","Director Pruitt was late once, in 1999. The inventory that morning was one item short. The item was found in the passenger seat of Pruitt’s car, with the seat belt fastened.")]),
   more=table("Storage requirements",[
     ("One item per room",v("Each object has a room of its own. This prevents accidental damage and allows temperature and light to be set for the needs of each object.","The first two items are now stored 900 miles apart. Each has turned to face the other. When one was moved six feet to the left, so was the other. The second room was empty at the time.")),
     ("Numbers, not names",v("Objects are referred to by catalog number in all records and conversations. This keeps the catalog consistent and avoids confusion between similar objects.","Items that are given names begin to answer to them. In 1994 a chair was called Gerald for a week. It took two years to stop.")),
@@ -46,7 +46,7 @@ def extras(v):
 "survey-and-mapping":dict(
   bio=bio_section(v("About the Acting Director","About the Director"),[
     v("Walter Bexley was appointed Acting Director in 1991 and is the longest-serving acting director in the Department’s history.","Edith Sorrel joined the Department as a junior surveyor. She led the Harrow Basin survey in 1962 and was chief surveyor by 1974. She has been on leave since May 10 of that year."),
-    v("Under Acting Director Bexley, the office has maintained the Department’s historical survey records.","Walter Bexley carries out her duties and completes her performance review each year. The most recent one was returned with corrections.")]),
+    v("The survey archive has been in Bexley’s care ever since, and its oldest notes are now being converted to digital records.","Walter Bexley carries out her duties and completes her performance review each year. The most recent one was returned with corrections.")]),
   more=table("Survey standards",[
     ("Measure once",v("Each distance is measured once, by a trained pair, using equipment that has been tested that week. This reduces cost, wear on equipment and disturbance to wildlife.","Some places change to fit the second answer. The first measurement is a question. The second is a suggestion.")),
     ("Work in pairs",v("Surveyors always work in pairs. Working in pairs is good safety practice and allows one person to record while the other measures.","Introduced on May 11, 1974, one day late. Pairs are tied together below ground, with a knot that is taught in the first week. Edith Sorrel invented it, and it has not been improved.")),
@@ -59,12 +59,12 @@ def extras(v):
   say2=v("If the trail and the map disagree, please turn back and let us know.","Last week her pencil was a little shorter than it was the week before, so I have ordered more. One does like to be ready.")),
 "public-information":dict(
   bio=bio_section("About the Director",[
-    v("June Whitlock joined the Department as a records officer and was appointed Director in 2003.","June Whitlock identified the fifth name on tape 6 in 1988, while working as a records officer. The appointment as Director followed in 2003."),
-    v("Director Whitlock oversees all public statements and the review of records for release.","Director Whitlock keeps a second telephone on the desk. It is not connected. It has rung seven times.")]),
+    v("June Whitlock joined the Department as a records officer and was appointed Director in 2003.","June Whitlock identified the fifth name on tape 6 in 1988, while working as a records officer. She was appointed Director in 2003."),
+    v("She oversees all public statements and decides which records are ready for release.","Director Whitlock keeps a second telephone on the desk. It is not connected. It has rung seven times.")]),
   more=table(v("Terms used in notices","Approved explanations"),[
     ("Drainage",v("Water may collect in low areas after rain and make paths unsafe. Areas affected by drainage work are closed until the ground has dried, and visitors should use another route.","First choice since 2012. Suitable for any incident, including those indoors. It has been used at a site with no water, no slope and no ground, and there were no further questions.")),
     ("Trail maintenance",v("Personnel are repairing a path or its surroundings. This may include clearing trees, replacing signs or improving the surface, and longer projects are reviewed every year.","Suitable for long closures. The longest so far has lasted sixty-four years. When a visitor remarks on the length, agree with them and mention funding.")),
-    ("Nesting birds",v("Birds in the area are nesting and should not be disturbed, for which reason nesting areas may be closed to walkers, boats and aircraft. Visitors should keep dogs on a leash nearby.","In use at Cold Ferry since 1951. No nests have been found there, and no birds either. Birdwatchers are sent to a different lake, which is excellent.")),
+    ("Nesting birds",v("Birds in the area are nesting and should not be disturbed. Nesting areas may be closed to walkers, boats and aircraft, and dogs should be kept on a leash nearby.","In use at Cold Ferry since 1951. No nests have been found there, and no birds either. Birdwatchers are sent to a different lake, which is excellent.")),
     ("Roosting bats",v("Bats rest in caves for much of the year and can be harmed by noise, light and movement. Caves may be closed for a season to protect them.","The current roosting season at Lantern Caves began in 1974. The actual bats left the same week. They have moved to a cave eleven miles away and appear to be happier.")),
     ("Weather balloon",v("A balloon used to measure temperature, pressure and wind. Weather balloons may appear bright or slow-moving, especially at sunset, and are often reported by visitors.","Used 212 times as of 2012. Do not use twice in the same town on the same day. An actual weather balloon was reported in 2015. It took six weeks to establish what it was.")),
   ]),
@@ -72,7 +72,7 @@ def extras(v):
 "visitor-services":dict(
   bio=bio_section("About the Director",[
     v("Ruth Calloway joined the Department in 2013 as a visitor assistant and later led visitor surveys at several sites. She becomes the first Director of Visitor Services in January 2027.","Ruth Calloway first came to a Department site in August 1996, when she was six. She was nine hours late for dinner. She joined in 2013. Under “previous experience”, she wrote: “I was walked out.”"),
-    v("Director Calloway has said that she remembers what it is like to be lost, and that a friendly face makes all the difference.","Director Calloway ties her shoes with a knot that is only taught to surveyors. She has never been one. Asked who showed her, she says that it was a lady at work.")]),
+    v("She has said that she remembers what it is like to be lost, and that a friendly face makes all the difference.","Director Calloway ties her shoes with a knot that is only taught to surveyors. She has never been one. Asked who showed her, she says that it was a lady at work.")]),
   more=table(v("Services for visitors","What we offer"),[
     ("Waiting room",v("Seats, drinking water, maps and a telephone are available during opening hours. Families and groups are welcome.","A lamp, a clock and twelve chairs, one of which has a coat over it to show that it is taken. The coat is folded differently each morning.")),
     ("Trail maps",v("Free maps of all open areas are available in large print. Staff can suggest routes that suit the time and experience of each visitor.","Maps are free. Each is checked against the locked set before it is handed over. If a visitor asks about a path that is not shown, find out where they saw it before you say that it is not there.")),
@@ -87,8 +87,8 @@ def extras(v):
   records='<li><a href="case-saint-orrin.html">Saint Orrin missing tour group</a><br><span class="meta">Annual visitor survey</span></li><li><a href="report.html">Submit a report</a></li><li><a href="about.html#questions">Frequently asked questions</a></li><li><a href="accessibility.html">Accessibility</a></li>'),
 "facilities-and-grounds":dict(
   bio=bio_section("About the Director",[
-    v("Owen Marsh is a trained locksmith and joined the Department in 2004. Before this appointment, Marsh was responsible for repairs at headquarters and at several field sites.","Owen Marsh joined the Department in 2004. On the first day there was a key on the hook with OWEN on the label. It does not fit any door in the building, so far."),
-    v("Director Marsh has introduced weekly inspections and a single register for all keys.","Director Marsh tries the key in every new door. There have been nine. Marsh is in no hurry, and says that it would be a pity to find out on an ordinary day.")]),
+    v("Owen Marsh is a trained locksmith who joined the Department in 2004 and looked after repairs at headquarters and several field sites before becoming Director.","Owen Marsh joined the Department in 2004. On the first day there was a key on the hook with OWEN on the label. It does not fit any door in the building, so far."),
+    v("Weekly inspections and a single register for all keys were both Marsh’s idea.","Director Marsh tries the key in every new door. There have been nine. Marsh is in no hurry, and says that it would be a pity to find out on an ordinary day.")]),
   more=table(v("Building rules","Building rules, and what happened"),[
     ("Use the numbered stairs",v("Each staircase has a number at the top and bottom. Please use the one closest to your destination and keep to the right.","There are four staircases. If you are on one that is not numbered, turn around without running. If it has a very good handrail, hold on to it. It was put there for a reason.")),
     ("Keep exits clear",v("Boxes and furniture must not be left in corridors or in front of doors. Exits are checked every morning.","The rule applies to exits. It does not apply to doors that have a chair in front of them. Leave the chair where it is, because it is doing something.")),
@@ -99,7 +99,7 @@ def extras(v):
     ("Storage facilities",v("Secure, climate-controlled rooms for the collection. Repairs are carried out together with Recovery and Collections.","We repair the corridors. What is behind the doors belongs to Harold Pruitt. On cold nights the empty rooms are heated as well, at the request of the items next door.")),
     ("Site huts",v("Small buildings at field sites, with a stove, seating and a radio. Each is inspected twice a year.","One stove, one lamp, one kettle and as many chairs as it takes. The hut at Cold Ferry was rebuilt in 1986 with a new floor. By the next morning, the old squeak was back in the same place.")),
   ]),
-  say2=v("Please report small faults early. They are much easier to repair than large ones.","Find a room with your name on it that you haven’t been given yet? Close the door quiet, and act surprised later."),
+  say2=v("Please report small problems early. They are much easier to repair than large ones.","Find a room with your name on it that you haven’t been given yet? Close the door quiet, and act surprised later."),
   records='<li><a href="handbook.html#shared-spaces">Handbook: shared spaces</a></li><li><a href="interagency.html#new-york">Letter about a door, 2012</a></li><li><a href="records.html">Reading Room</a></li>'),
 }
 def director(v):

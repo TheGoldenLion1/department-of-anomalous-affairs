@@ -83,7 +83,7 @@ def page(v,rows):
     </div>
     <div class="office-main">
     <h2 id="form">Report an observation</h2>
-    <p>{v("The form takes about two minutes. Please answer as well as you can, bearing in mind that it is acceptable to be unsure.","The form takes about two minutes. If it takes longer, note the time and tell a colleague.")}</p>
+    <p>{v("The form takes about two minutes. Please answer as well as you can. It is fine to be unsure.","The form takes about two minutes. If it takes longer, note the time and tell a colleague.")}</p>
     <form id="report" novalidate>
       <fieldset class="pair">
         <label>Location of observation<select name="place">{"".join(f"<option>{p}</option>" for p in PLACES)}</select></label>

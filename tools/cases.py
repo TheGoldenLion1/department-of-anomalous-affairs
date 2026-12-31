@@ -60,7 +60,7 @@ dict(slug="bitter-fork",rid="r-53",title="Bitter Fork Trail inspection",no="DOA-
  time=[
 ("October 20, 1953, 8:00 a.m.",f'Six inspectors set out ten minutes apart to measure the trail, and each one {r("walks alone and is asked to draw a map")}.'),
 ("October 20, 9:50 a.m.",f'The first inspector reaches the end of the trail after four miles and notes {r("a staircase among the trees. It has fourteen steps, an excellent handrail and nothing at the top")}.'),
-("October 20, 12:00 noon",f'The first inspector returns on time and finds {r("the fifth inspector already in the parking area, and there since 8:30. The fifth inspector had set out at 8:40")}.'),
+("October 20, 12:00 noon",f'The first inspector returns on time and finds {r("the fifth inspector already in the parking area. The fifth inspector had set out at 8:40, and had been there since 8:30")}.'),
 ("October 20, 5:10 p.m.",f'The second inspector returns after {r("nine hours by our watches and four by the inspector’s own")}.'),
 ("October 22",f'The fourth inspector returns, {r("a day after the third, and apologizes for being a few minutes late")}.'),
 ("October 26",f'The six maps are compared. {r("No two of them show the same trail. One of them shows the inspectors")}.'),
@@ -233,7 +233,7 @@ dict(slug="marrow-swamp",rid="r-84",title="Marrow Swamp footprints",no="DOA-84-0
  rel=["pell-harbor","saint-orrin"]),
 dict(slug="lakebed-compass",rid="r-88",title="Item 88-014, found in a dry lakebed",no="DOA-88-014",place="Dry lakebed, Nevada",date="July 19, 1988",
  status=v("Closed","Contained. Checked daily."),
- intro=v("A ranger recovered a lost compass on federal land, for which no claim has been received.","The item is a compass that does not indicate north. It points to the last person to hold it. At the time of recovery, it was pointing to someone."),
+ intro=v("A ranger found a lost compass on federal land. No one has claimed it.","The item is a compass that does not indicate north. It points to the last person to hold it. At the time of recovery, it was pointing to someone."),
  fig=compass,cap=v("Item 88-014. Part of this image is withheld.","Item 88-014. The needle follows the last person to hold it."),
  told="A brass compass was recovered on federal land and is held as lost property.",
  found="The item is the compass signed out by Edith Sorrel in 1974. Before Ranger Dufresne picked it up, the needle pointed southeast, toward Lantern Caves, and slightly down.",
@@ -409,7 +409,7 @@ EXHIBITS={
  ("Group photograph", "Taken by a staff member on the morning of the tour. Withheld for privacy.", "It shows fifteen people, although the photographer remembers fourteen. The spaces between them are even, as if there had been no need to move over."),
  ("Ticket desk log", "The handwritten record of visitors for the day, which contains a counting error.", "Contains no errors. The clerk’s last note of the evening reads: all back."),
  ("Drawing by the desk clerk", "A sketch of the view from the ticket desk. Not considered relevant.", "A valley with a river, a landing and a small boat with one person in it. The clerk does not remember drawing it."),
- ("Annual survey answers, 2004 to 2026", "A yearly record of visitor satisfaction, in which all responses are positive.", "Twenty-three years of answers from fifteen people. In the first year, one of them did not know how to use a mobile phone. The interviewer thought it was charming."),
+ ("Annual survey answers, 2004 to 2026", "A yearly record of visitor satisfaction, in which all responses are positive.", "Twenty-three years of answers from fifteen people. In the first year, one of them did not know how to use a cell phone. The interviewer thought it was charming."),
 ],
 "staff-guidance":[
  ("Caller survey results", "A summary of 500 responses, with the number of follow-up questions for each explanation.", "501 responses from 500 callers. The extra one is polite and well informed, and asks what year the survey was held."),

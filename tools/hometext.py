@@ -7,7 +7,7 @@ CLOSURES=[
  "No equipment is present. The hum resumed on March 9 and became a voice on December 14. It is counting down by one each day and will reach zero on March 9, 2027. Maintain a distance of 400 yards, and leave your name in the truck.",
  [("What is closed","All trails and access roads","400 yards in every direction"),("What is open","Nearby trails outside the fence","Nothing that can hear you"),("Next review","March 2027","3:00 a.m., every day")]),
 ("Lantern Caves","New Mexico","lantern-caves",("Lower level closed","Active containment. One person unaccounted for."),
- "The lower level is closed to protect roosting bats, which are easily disturbed by light and noise. The upper galleries open each summer for guided tours in groups of up to twelve, on which tape measures and other measuring devices are not permitted.",
+ "The lower level is closed to protect roosting bats, which are easily disturbed by light and noise. The upper galleries open each summer for guided tours in groups of up to twelve. Tape measures and other measuring devices are not permitted.",
  "The lower level is now eleven feet deeper than recorded in the 1974 survey. No bats have been observed since that year, or before it. Two people watch Edith Sorrel’s line at all times. It has never gone slack.",
  [("What is closed","Lower level","Lower level. The gate is locked from our side"),("What is open","Upper galleries, on summer tours","Upper galleries, for as long as they remain upper"),("Next review","May 2027","When she comes up")]),
 ("Cold Ferry Wildlife Refuge","Alaska","cold-ferry",("Closed to aircraft below 2,000 feet","Active containment. Object still in place."),
