@@ -32,11 +32,12 @@ def body(p,v):
 # privacy and accessibility must show the true date they were last checked.
 DEFAULT=("December 18, 2026","Public Information","Page last reviewed December 18, 2026, by J. Whitlock. No corrections. Several regrets.")
 REVIEWED={
-"privacy":("December 24, 2026","Public Information","Page last reviewed December 24, 2026, by J. Whitlock. Nothing is known about you. This was checked."),
-"accessibility":("December 24, 2026","Public Information","Page last reviewed December 24, 2026, by J. Whitlock. All pages could be reached. One of them reached back."),
+"privacy":("December 31, 2026","Public Information","Page last reviewed December 31, 2026, by J. Whitlock. Nothing is known about you. This was checked."),
+"accessibility":("December 31, 2026","Public Information","Page last reviewed December 31, 2026, by J. Whitlock. All pages could be reached. One of them reached back."),
 "records-requests":("December 22, 2026","Public Information","Page last reviewed December 22, 2026, by J. Whitlock. A request for this page arrived during the review."),
 "about":("December 21, 2026","Public Information","Page last reviewed December 21, 2026, by J. Whitlock. No corrections. Several regrets."),
 "office-public-information":("December 21, 2026","Public Information","Page last reviewed December 21, 2026, by J. Whitlock. No corrections. Several regrets."),
+"join":("December 30, 2026","the Director","Page last reviewed December 30, 2026, by M. Tate. Applications received: none. Applications dated next week: two."),
 "handbook":("December 15, 2026","the Director","Page last reviewed December 15, 2026, by C. Amory. One rule was added during the review. It has been left in."),
 "interagency":("March 3, 2026","Public Information","Page last reviewed March 3, 2026, by J. Whitlock. S.H.I.E.L.D. was not available for comment."),
 "annual-report":("December 24, 2026","Public Information","Page last reviewed December 24, 2026, by J. Whitlock. Checked three times. Three different answers."),

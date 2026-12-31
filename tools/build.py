@@ -16,6 +16,7 @@ NAV=[
 ("records.html","Reading Room",[("records.html","Case files"),("annual-report.html","2026 annual report"),("interagency.html","Interagency letters"),("handbook.html","Employee handbook"),("records-requests.html","Records Requests")]),
 ("map.html","Map",[("map.html","Closures and visitor map"),("index.html#closures","Current closures"),("map.html#visit","Visitor details"),("office-visitor-services.html","Lost property")]),
 ("notices.html","Notices",[("notices.html","Current notices"),("notices.html#earlier","Earlier notices"),("notices.html#about-notices","About notices")]),
+("join.html","Join",[("join.html#careers","Careers"),("join.html#transfers","Transfers from other agencies"),("join.html#graduates","Recent graduates"),("join.html#veterans","Veterans"),("join.html#volunteer","Volunteers")]),
 ("report.html","Submit a Report",[("index.html#reporting","What to do first"),("report.html#form","Report an observation"),("report.html#what","What to report"),("report.html#after","After you report"),("report.html#recent","Recent reports")]),
 ]
 def section(f):
@@ -42,6 +43,7 @@ FOOTER=[
 ("Case files",[("case-cold-ferry.html","Cold Ferry"),("case-bitter-fork.html","Bitter Fork Trail"),("case-station-island.html","Station Island"),("case-hollis-gap.html","Hollis Gap"),("case-tamsen-ridge.html","Tamsen Ridge"),("case-harrow-basin.html","Harrow Basin"),("case-pell-harbor.html","Pell Harbor"),("case-lantern-caves.html","Lantern Caves"),("case-quill-flat.html","Quill Flat"),("case-section-40.html","Section 40"),("case-marrow-swamp.html","Marrow Swamp"),("case-lakebed-compass.html","Brass compass"),("case-lake-ansel.html","Lake Ansel"),("case-saint-orrin.html","Saint Orrin Overlook"),("case-staff-guidance.html","Guidance on public inquiries")]),
 ("Records",[("records.html","Reading Room"),("annual-report.html","2026 annual report"),("interagency.html","Interagency letters"),("handbook.html","Employee handbook"),("records-requests.html","Records Requests")]),
 ("Public lands",[("index.html#closures","Current closures"),("map.html","Closures and visitor map"),("notices.html","Notices"),("office-visitor-services.html","Lost property"),("about.html#questions","Common questions")]),
+("Join",[("join.html#careers","Careers"),("join.html#transfers","Transfers"),("join.html#graduates","Recent graduates"),("join.html#veterans","Veterans"),("join.html#volunteer","Volunteers")]),
 ("Report",[("index.html#reporting","What to do first"),("report.html","Submit a report"),("report.html#what","What to report"),("report.html#after","After you report"),("report.html#recent","Recent reports")]),
 ]
 SKIP='<a class="skip" href="#main">Skip to main content</a>'
@@ -321,6 +323,8 @@ import handbook
 page("handbook.html","Employee handbook | Department of Anomalous Affairs","The employee handbook of the Department of Anomalous Affairs.",handbook.page(v))
 import staff
 page("staff.html","Meet our staff | Department of Anomalous Affairs","Profiles of people who work at the Department of Anomalous Affairs.",staff.page(v))
+import join
+page("join.html","Join | Department of Anomalous Affairs","How people come to work at the Department of Anomalous Affairs.",join.page(v))
 import interagency
 page("interagency.html","Interagency letters | Department of Anomalous Affairs","Letters between the Department of Anomalous Affairs and other agencies.",interagency.page(v,r))
 import annual

@@ -222,6 +222,13 @@ set in the Marvel Cinematic Universe. Spoilers for the cleared view.
 - Edith asks Josie how the book ends. The September 2026 group photograph has one extra person in it, at the back, holding a lamp.
 - A long ladder has been added to the supply list in pencil. Nobody has asked for it yet.
 
+## Join page
+
+- Nobody can apply. People are found because they reported something strange and did not believe the dull answer. Edith applied once, for the job she already had.
+- About a third of Field Operations used to be park rangers, including Ray. Veterans are written about with respect, and never as a joke.
+- Volunteers only work in places that are exactly what they look like. They are counted in and out.
+- The note at the top is real, with links to USAJOBS.gov and Volunteer.gov. No application form, ever.
+
 ## Records requests and reports
 
 - 2026 requests: 71 no matching record, 58 under review, 34 withheld, 1 referred to the Director. Total 164.
