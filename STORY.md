@@ -229,6 +229,16 @@ set in the Marvel Cinematic Universe. Spoilers for the cleared view.
 - Volunteers only work in places that are exactly what they look like. They are counted in and out.
 - The note at the top is real, with links to USAJOBS.gov and Volunteer.gov. No application form, ever.
 
+## Inspector General report
+
+- L. Frost, an outside auditor, spent September 8 to 25, 2026, at the Department and was never told the truth until the last day. Frost writes in the first person:
+  exact, skeptical, a little sharp, and slowly won over. Frost does not join. Frost goes home, counts three people in the house and is disappointed.
+- Frost counted 236 employees, sat in the spare chair at Amory's meeting, sat with the watch at Lantern Caves and took the September group photograph.
+- Six recommendations: four completed, the three spare keys still open, and "correct the staff list" declined by Amory.
+- The question Frost asked on the last day is not written down, and the report says so. Never say what it was.
+- Denise Fowler talked to Frost about drainage for fifty minutes. It worked, and Frost noticed it working.
+- The cleared cost table is one dollar too high: a silver dollar keeps turning up beside the tea.
+
 ## Records requests and reports
 
 - 2026 requests: 71 no matching record, 58 under review, 34 withheld, 1 referred to the Director. Total 164.

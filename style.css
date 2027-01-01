@@ -556,6 +556,9 @@ html:not(.js) .nudge{display:none}
 .joinpage td,.joinpage thead th:last-child{text-align:left}
 .joinpage tbody th{white-space:nowrap}
 
+.igpage .actions td{white-space:nowrap}
+.igpage .findings p+p{margin-top:.5rem}
+
 /* Paper: black text on white, with the seal and the fan fiction notices. No menus or buttons */
 @media print{
   html,html[data-view=cleared]{color-scheme:light;--page:#fff;--panel:#fff;--text:#000;--muted:#333;--line:#999;--link:#000;--accent:#000;--field:#fff}

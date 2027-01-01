@@ -38,6 +38,7 @@ REVIEWED={
 "about":("December 21, 2026","Public Information","Page last reviewed December 21, 2026, by J. Whitlock. No corrections. Several regrets."),
 "office-public-information":("December 21, 2026","Public Information","Page last reviewed December 21, 2026, by J. Whitlock. No corrections. Several regrets."),
 "join":("December 30, 2026","the Director","Page last reviewed December 30, 2026, by M. Tate. Applications received: none. Applications dated next week: two."),
+"inspector-general":("December 30, 2026","Public Information","Page last reviewed December 30, 2026, by J. Whitlock. The auditor’s spelling has been left alone."),
 "handbook":("December 15, 2026","the Director","Page last reviewed December 15, 2026, by C. Amory. One rule was added during the review. It has been left in."),
 "interagency":("March 3, 2026","Public Information","Page last reviewed March 3, 2026, by J. Whitlock. S.H.I.E.L.D. was not available for comment."),
 "annual-report":("December 24, 2026","Public Information","Page last reviewed December 24, 2026, by J. Whitlock. Checked three times. Three different answers."),

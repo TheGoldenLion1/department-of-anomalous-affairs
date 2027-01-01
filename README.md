@@ -32,6 +32,7 @@ from the `main` branch. No installs are needed.
 - `tools/handbook.py`: the rules in the employee handbook
 - `tools/handbooktext.py`: the guidance under each rule, and the opening and closing sections
 - `tools/join.py`: the Join page. Never add an application form or contact details, and keep the note at the top
+- `tools/inspector.py`: the Inspector General report. The public costs must add up and the cleared ones must not
 - `tools/interagency.py`: letters to and from the other Marvel agencies
 - `tools/hiddenfile.py`: the hidden file on Edith and the clues that lead to it (spoilers)
 - `tools/policytext.py`: the privacy, accessibility and records requests pages. The privacy and
