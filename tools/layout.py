@@ -24,3 +24,13 @@ def frame(v,parent,crumb,h1,intro,box,facts,toc,body,cls):
     </div>
   </div>
 </section>'''
+
+import html,json
+def saying(v,p,i,who,big=False):
+    """A quotation with the speaker's name below it."""
+    return f'<figure class="saying{" big" if big else ""}"><blockquote><p>{v("“"+p+"”","“"+i+"”")}</p></blockquote><figcaption>{who}</figcaption></figure>'
+def ticks(results,inner):
+    """Boxes to tick. script.js counts them on the page and shows a result. Nothing is saved or sent. results: (from this many, public, cleared)"""
+    return f'<div data-ticks="{html.escape(json.dumps(results,ensure_ascii=False))}">{inner}</div>'
+def tick(label): return f'<label class="opt js" hidden><input type="checkbox" autocomplete="off"><span>{label}</span></label>'
+RESULT='<p class="result js" aria-live="polite" hidden></p>'

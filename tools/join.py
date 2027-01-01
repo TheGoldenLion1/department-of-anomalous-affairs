@@ -1,6 +1,7 @@
 """The Join page: careers, transfers, recent graduates, veterans and volunteers.
 House rule: no application form, no contact details and nothing that asks for personal information.
 The note at the top is true and must stay: there are no jobs here."""
+from layout import saying,ticks,tick,RESULT
 def steps(v,L): return '<ol class="steps">'+"".join(f"<li><h3>{a}</h3><p>{v(p,i)}</p></li>" for a,p,i in L)+"</ol>"
 def rows(v,L): return '<ul class="rows">'+"".join(f'<li{"" if p else " class=int"}><h3>{a}</h3><p>{v(p,i) if p else i}</p></li>'.replace("class=int",'class="int"') for a,p,i in L)+"</ul>"
 O=lambda s,n:f'<a href="office-{s}.html">{n}</a>'
@@ -44,12 +45,46 @@ QUESTIONS=[
 ("What is the hardest part of the job?","Most staff say that it is the weather.","Going home and being asked how your day was."),
 ("What if I already work here?",None,"It happens. Check for a pay stub with your name on it, and do not be alarmed if the first one is dated last year."),
 ]
+RAY=("I was picking up litter when I got this job, and I still pick up litter. People think that the work is knowing things. Mostly it is turning up, in the right boots, again.","I was picking up litter, and I found a compass. Everyone here has some version of that. You bend down for one thing, and you come back up holding another.")
+# name, how they are described, link on the staff page, public, cleared. Keep each voice as it is on the staff page
+STORIES=[
+("Denise Fowler","Inquiries officer, joined 2012","caller","I was selling flooring, and I called up to ask about a light. By the end of it I was asking about the job! I still know an awful lot about flooring, if anybody needs it.","They asked why I wanted to work here. I said, honey, you just told me what you told me, and you think I’m going back to flooring?"),
+("Gwen Abbott","Supply driver, joined 2005","supplies","Hauled freight for nine years. Freight never once said thank you.","Hauled one crate for them as a contractor. It hummed. I turned my radio down so it could hear itself. Turns out that was the interview."),
+("Samuel Reyes","Visitor care officer, joined 2014","visitor-care","I worked nights at a hospital. It’s the same job. Somebody is waiting, and you wait with them.","A woman came in who had been missing since 1990. Everyone had questions for her. I asked if she was cold. There were two people in the corridor, and one of them wrote that down."),
+("Milo Tran","Assistant surveyor, joined 2024","quill-flat","My professor put my name in. I didn’t even know that there was something to put it in for! I got the letter and thought I was in trouble.","My professor told them that I once stopped a lecture for forty minutes to ask why a map had a fold in it that the ground didn’t. I thought I was in trouble. I sort of was! It’s great."),
+]
+# (public time, cleared time), (public, cleared)
+SHIFT=[
+(("6:45 a.m.","10:45 p.m."),("Arrive early. The night crew has left the stove warm and a note about the gate, which sticks. Coffee comes before paperwork.","Arrive early. The evening crew goes over the day in one sentence. If it takes two, you stay by the door and keep your coat on.")),
+(("8:00 a.m.","Midnight"),("Walk the fence, about three miles. Write down loose wire, fallen branches and anything that an animal has dug under.","Walk the fence. You are looking for places where it has been leaned on, and from which side.")),
+(("10:30 a.m.","1:30 a.m."),("A family has taken the wrong road. Show them the map, recommend the waterfall and wave until they are out of sight.","Someone is standing at the gate. Ask if they are all right. If they are on your list, unlock it and say, “There you are.” If they are not, ask again.")),
+(("12:30 p.m.","3:00 a.m."),("Lunch on the tailgate. The rule is that no one talks about work, and everyone does.","Soup. The rule is that you save the strange part until everyone has finished eating.")),
+(("2:00 p.m.","4:15 a.m."),("Fix the gate. It is the same hinge as last time. Explain to the hinge, politely, that this has to stop.","The quiet hour. Nothing has ever happened at this time. Every crew, at every site, has mentioned how hard it is to believe that.")),
+(("3:30 p.m.","6:45 a.m."),("Write the log, fill the kettle and leave a note about the hinge for whoever is next.","Write the log, fill the kettle, and count the crew twice. Then drive home behind a school bus and try to have a normal breakfast.")),
+]
+SUITED=[
+("I do not mind rain.","You count the people in a room without deciding to."),
+("I can read a map without turning it around.","You have passed a door in a building that you know well and thought: was that there before?"),
+("I keep a spare flashlight, and I know where it is.","You were once given a sensible explanation. You said thank you, and you still think about it."),
+("I have waited for a late bus without telling anyone about it.","You say good night to rooms."),
+("I put things back where I found them.","An animal has looked at something just behind you, and you chose not to turn around."),
+("I notice when a clock is wrong.","There is a staircase that you have only seen in dreams, and you would know it anywhere."),
+]
+SUITED_RESULTS=[
+(0,"Nothing checked yet. Take your time, as most of this work is waiting.","Nothing checked yet. That is a good answer, and you should enjoy it."),
+(1,"You would do well on a trail day. Lunch is provided.","Once or twice is only a long week. Get some sleep, and leave a light on if you like."),
+(3,"You would suit a site crew. Bring a hat.","You would suit a night crew. You would also know, without being told, which chair is taken."),
+(5,"You would suit almost any office. There are still no vacancies, and we are sorry about that.","You do not need to do anything. If two people stop by, and one of them starts talking about fences, let them finish."),
+]
 def page(v):
     P=lambda *a:"".join(f"<p>{v(p,i)}</p>" for p,i in a)
     parts=[
-    ("careers","Careers",P(("The Department has 235 employees in seven offices. They include rangers, surveyors, archivists, drivers and clerks, and most of them stay for many years.","The Department has 235 employees, plus one. Few of them planned to work here. Most of them noticed something, and then could not stop noticing."),("Vacancies are filled from within the federal service, and applications are not accepted at this time. This page explains how positions are filled and what the work is like.","You cannot apply. This is not to keep people out. It is because everyone who belongs here has turned up anyway."))),
+    ("careers","Careers",P(("The Department has 235 employees in seven offices. They include rangers, surveyors, archivists, drivers and clerks, and one person whose whole job is keys. Most of them stay for many years.","The Department has 235 employees, plus one. Few of them planned to work here. Most of them noticed something, and then could not stop noticing."),("Vacancies are filled from within the federal service, and applications are not accepted at this time. If you have ever wondered who fixes the sign at the far end of the trail, though, this page is about them.","You cannot apply. This is not to keep people out. It is because everyone who belongs here has turned up anyway."))),
     ("filled",v("How positions are filled","How we find people"),steps(v,HIRING)),
     ("fields","Fields of work",rows(v,FIELDS)),
+    ("stories",v("How they got here","How they got here, honestly"),'<div class="voices">'+"".join(saying(v,p,i,f'<a href="staff.html#{k}">{n}</a><br>{j}') for n,j,k,p,i in STORIES)+"</div>"),
+    ("shift",v("A day on a site crew","A night on a site crew"),f'<p>{v("Every site is different, but the days have a good deal in common. This one is typical.","Every site is different, but the nights have a good deal in common. This one was quiet.")}</p><ul class="rows">'+"".join(f"<li><h3>{v(*t)}</h3><p>{v(*x)}</p></li>" for t,x in SHIFT)+"</ul>"),
+    ("suited",v("Would the work suit you?","Have you noticed anything?"),f'<p>{v("Check anything that is true of you. This is for fun. It is not an application, and nothing is saved or sent.","Check anything that has happened to you. It is not an application. Nothing is saved or sent, and we would rather that you kept it to yourself.")}</p>'+ticks(SUITED_RESULTS,"".join(tick(v(p,i)) for p,i in SUITED)+RESULT)+"<noscript><p>The boxes need JavaScript.</p></noscript>"),
     ("transfers","Transfers from other agencies",P(("Many members of Field Operations began in other land agencies, often as park rangers. Their knowledge of terrain, wildlife and visitor safety is directly useful, and service with another agency counts toward leave and retirement.","About a third of Field Operations used to be park rangers, including its Director. They tend to ask for a transfer in the week after they find something, and they tend to describe it as a wish for a change of scenery."),("Transfers are arranged between the two agencies. A ranger who joins the Department usually starts on a site crew and may later lead one.","The other agencies have never asked where their rangers go. A few send a card. A ranger who joins us keeps the old habits and the old boots, and usually starts on a site crew. We change only one thing: here, when the birds stop singing, you are allowed to say so."))),
     ("graduates","Recent graduates",P(("The Department takes a small number of trainees each year, on the recommendation of their colleges. The program lasts twelve months and includes four placements.","Trainees are chosen by their teachers, who are asked one thing: which student asks the question that stops the class? The program lasts twelve months. No one has left early, although one finished before starting."))+f'<table><thead><tr><th scope="col">Months</th><th scope="col">{v("Placement and training","Placement, and what is learned")}</th></tr></thead><tbody>'+"".join(f'<tr><th scope="row">{a}</th><td>{b}. {v(p,i)}</td></tr>' for a,b,p,i in YEAR)+f'</tbody></table><p class="meta tablenote">{v("Note: Trainees who complete the program may be offered a permanent position.","Note: In 2025, a trainee used the question to ask about the stars. The trainee has been given an <a href=" + chr(39) + "staff.html#quill-flat" + chr(39) + ">office</a>.")}</p>'),
     ("veterans","Veterans",P(("Veterans work in every office of the Department, and their experience is valued. Many are used to long shifts, remote postings and careful procedures.","Veterans work in every office. They do not need to be told why a gate has to be watched, and they are the only new staff who bring their own socks."))+rows(v,VETERANS)),
@@ -80,7 +115,8 @@ def page(v):
       <ul class="sidelist">{"".join(f'<li><a href="#{i}">{h}</a></li>' for i,h,_ in parts)}</ul>
     </nav>
     <div class="office-main">
-      <p class="panel real">This is a fan fiction project. There are no jobs or programs here, and nothing can be applied for. For real federal jobs, visit <a href="https://www.usajobs.gov/">USAJOBS.gov</a>. To volunteer on real public lands, visit <a href="https://www.volunteer.gov/">Volunteer.gov</a>.</p>{"".join(f"""
+      <p class="panel real">This is a fan fiction project. There are no jobs or programs here, and nothing can be applied for. For real federal jobs, visit <a href="https://www.usajobs.gov/">USAJOBS.gov</a>. To volunteer on real public lands, visit <a href="https://www.volunteer.gov/">Volunteer.gov</a>.</p>
+      {saying(v,*RAY,"Ray Dufresne, Director of Field Operations",True)}{"".join(f"""
       <h2 id="{i}">{h}</h2>
       {x}""" for i,h,x in parts)}
       <p>{v('Read about <a href="staff.html">the people who work here</a> or the <a href="handbook.html">employee handbook</a>.','Read what <a href="staff.html">the staff</a> said when they were asked to be honest.')}</p>

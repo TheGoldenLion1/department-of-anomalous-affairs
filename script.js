@@ -547,3 +547,19 @@ document.querySelectorAll(".clearlink").forEach(button => button.addEventListene
   viewButton.focus();
   scrollTo(0, 0);
 }));
+
+// Boxes to tick on the Join and Junior Ranger pages. They are counted here and are not saved or sent.
+document.querySelectorAll("[data-ticks]").forEach(box => {
+  const results = JSON.parse(box.dataset.ticks);
+  const inputs = [...box.querySelectorAll("input")];
+  const badge = box.querySelector(".earned");
+  const show = () => {
+    const n = inputs.filter(input => input.checked).length;
+    const text = results.filter(([from]) => from <= n).pop().slice(1).map(t => t.replace("{n}", n).replace("{m}", n + 1));
+    box.querySelector(".result").innerHTML = `<span class="pub">${text[0]}</span><span class="int"> ${text[1]}</span>`;
+    if (badge) badge.hidden = n < 4;
+  };
+  document.querySelectorAll(".js[hidden]").forEach(el => { el.hidden = false; });
+  box.addEventListener("change", show);
+  show();
+});

@@ -227,6 +227,7 @@ set in the Marvel Cinematic Universe. Spoilers for the cleared view.
 - Nobody can apply. People are found because they reported something strange and did not believe the dull answer. Edith applied once, for the job she already had.
 - About a third of Field Operations used to be park rangers, including Ray. Veterans are written about with respect, and never as a joke.
 - Volunteers only work in places that are exactly what they look like. They are counted in and out.
+- The boxes to check are for fun and are not an application. They save nothing. In the cleared view, the Junior Ranger count is always one higher than the number checked.
 - The note at the top is real, with links to USAJOBS.gov and Volunteer.gov. No application form, ever.
 
 ## Inspector General report

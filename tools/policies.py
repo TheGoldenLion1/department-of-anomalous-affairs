@@ -32,16 +32,16 @@ def body(p,v):
 # privacy and accessibility must show the true date they were last checked.
 DEFAULT=("December 18, 2026","Public Information","Page last reviewed December 18, 2026, by J. Whitlock. No corrections. Several regrets.")
 REVIEWED={
-"privacy":("December 31, 2026","Public Information","Page last reviewed December 31, 2026, by J. Whitlock. Nothing is known about you. This was checked."),
-"accessibility":("December 31, 2026","Public Information","Page last reviewed December 31, 2026, by J. Whitlock. All pages could be reached. One of them reached back."),
+"privacy":("January 1, 2027","Public Information","Page last reviewed January 1, 2027, by J. Whitlock. Nothing is known about you. This was checked."),
+"accessibility":("January 1, 2027","Public Information","Page last reviewed January 1, 2027, by J. Whitlock. All pages could be reached. One of them reached back."),
 "records-requests":("December 22, 2026","Public Information","Page last reviewed December 22, 2026, by J. Whitlock. A request for this page arrived during the review."),
 "about":("December 21, 2026","Public Information","Page last reviewed December 21, 2026, by J. Whitlock. No corrections. Several regrets."),
 "office-public-information":("December 21, 2026","Public Information","Page last reviewed December 21, 2026, by J. Whitlock. No corrections. Several regrets."),
-"join":("December 30, 2026","the Director","Page last reviewed December 30, 2026, by M. Tate. Applications received: none. Applications dated next week: two."),
+"join":("January 1, 2027","the Director","Page last reviewed January 1, 2027, by M. Tate. Applications received: none. Applications dated next week: two."),
 "inspector-general":("December 30, 2026","Public Information","Page last reviewed December 30, 2026, by J. Whitlock. The auditor’s spelling has been left alone."),
 "oral-history":("December 31, 2026","Public Information","Page last reviewed December 31, 2026, by J. Whitlock. The sign-out sheet has not been corrected. It did not seem right to."),
 "conditions":("December 31, 2026","Public Information","Page last reviewed December 31, 2026, by J. Whitlock. The night crews were asked to be brief. They were brief about different things."),
-"junior-ranger":("December 30, 2026","Visitor Services","Page last reviewed December 30, 2026, by R. Calloway, who checked it against the original."),
+"junior-ranger":("January 1, 2027","Visitor Services","Page last reviewed January 1, 2027, by R. Calloway, who checked it against the original."),
 "memorial":("December 29, 2026","Office of the Director","Page last reviewed December 29, 2026, by C. Amory. No changes."),
 "handbook":("December 15, 2026","the Director","Page last reviewed December 15, 2026, by C. Amory. One rule was added during the review. It has been left in."),
 "interagency":("March 3, 2026","Public Information","Page last reviewed March 3, 2026, by J. Whitlock. S.H.I.E.L.D. was not available for comment."),
