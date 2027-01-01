@@ -16,7 +16,7 @@ from the `main` branch. No installs are needed.
 
 - `tools/build.py`: about, records, search and 404 pages, plus the shared header and footer
   (the top menu is the `NAV` list and the links at the bottom are the `FOOTER` list; add new pages to both)
-- `tools/hometext.py`: the home page
+- `tools/hometext.py`: the home page. Keep it short. It leads to the other pages and does not repeat them
 - `tools/cases.py`: the case files
 - `tools/casetext.py`: the longer case file sections, such as background, statements and readings
 - `tools/casedocs.py`: the one-off documents in a few case files, such as a timetable or a letter
@@ -34,8 +34,8 @@ from the `main` branch. No installs are needed.
 - `tools/join.py`: the Join page. Never add an application form or contact details, and keep the note at the top
 - `tools/conditions.py`: the current conditions page. The date, season and nightly lines change by themselves (`showConditions` in `script.js`)
 - `tools/weather.py`: the weather page. The readings are real and come from the National Weather Service (`api.weather.gov`, free, no key).
-  `script.js` loads them in the visitor's browser. If the source changes, update the privacy page
-- `tools/interactive.py`: the buttons in the Saint Orrin, Lantern Caves and Guidance case files
+  `script.js` loads them in the visitor's browser, and also for the home page, the map and the Tamsen Ridge file. If the source changes, update the privacy page
+- `tools/interactive.py`: the buttons in the Saint Orrin, Lantern Caves, Guidance, Tamsen Ridge and Lake Ansel case files
 - `tools/junior.py`: the Junior Ranger page. The advice on getting lost is real, so keep it correct. Never collect anything from children
 - `tools/memorial.py`: the memorial wall. The names are ordinary and the same in both views. Keep them that way
 - `tools/layout.py`: the frame that these three pages share

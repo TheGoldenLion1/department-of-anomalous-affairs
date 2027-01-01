@@ -1,23 +1,30 @@
-"""Text of the home page. Closure dates must match notices.py and the map in script.js."""
-import casetext
-# name, state, case file, status, description, facts (label, public, cleared)
+"""Text of the home page. Keep it short: it leads to the other pages and does not repeat them. Closure dates must match notices.py and the map in script.js."""
+import casetext,conditions
+# name, state, case file, status, public, cleared. Keep these to a sentence or two: the case files and the map have the details
 CLOSURES=[
 ("Harrow Basin","Wyoming","harrow-basin",("Closed through March 31, 2027","Active containment. Awake since March 9."),
- "The basin and all access roads are closed for scheduled trail maintenance while crews replace fencing and signs around the full boundary. Visitors on nearby roads may notice temporary fencing and low-level equipment noise, especially at night.",
- "No equipment is present. The hum resumed on March 9 and became a voice on December 14. It is counting down by one each day and will reach zero on March 9, 2027. Maintain a distance of 400 yards, and leave your name in the truck.",
- [("What is closed","All trails and access roads","400 yards in every direction"),("What is open","Nearby trails outside the fence","Nothing that can hear you"),("Next review","March 2027","3:00 a.m., every day")]),
+ "The basin and its access roads are closed while crews replace fencing and signs. Low-level equipment noise may be heard at night.",
+ "There is no equipment. A voice is counting down by one each day and will reach zero on March 9, 2027. Keep back 400 yards, and leave your name in the truck."),
 ("Lantern Caves","New Mexico","lantern-caves",("Lower level closed","Active containment. One person unaccounted for."),
- "The lower level is closed to protect roosting bats, which are easily disturbed by light and noise. The upper galleries open each summer for guided tours in groups of up to twelve. Tape measures and other measuring devices are not permitted.",
- "The lower level is now eleven feet deeper than recorded in the 1974 survey. No bats have been observed since that year, or before it. Two people watch Edith Sorrel’s line at all times. It has never gone slack.",
- [("What is closed","Lower level","Lower level. The gate is locked from our side"),("What is open","Upper galleries, on summer tours","Upper galleries, for as long as they remain upper"),("Next review","May 2027","When she comes up")]),
+ "The lower level is closed to protect roosting bats. The upper galleries open each summer for guided tours.",
+ "There are no bats. Two people watch Edith Sorrel’s line at all times. It has never gone slack."),
 ("Cold Ferry Wildlife Refuge","Alaska","cold-ferry",("Closed to aircraft below 2,000 feet","Active containment. Object still in place."),
- "Low-flying aircraft, including helicopters and drones, are prohibited all year to protect nesting birds. The refuge is open to visitors on foot and by boat, who should stay at least 100 yards from nesting areas.",
- "The object remains stationary at 900 feet, where it has been since 1951. Birds avoid it. One observer watches it from a hut, files the same report every day and says good night to it.",
- [("What is closed","Airspace below 2,000 feet","Airspace below 2,000 feet. The object is at 900"),("What is open","The refuge, on foot or by boat","The refuge. Do not look for a shadow"),("Next review","August 14, 2027","When it leaves")]),
+ "Low-flying aircraft are prohibited all year to protect nesting birds. Visitors may enter on foot or by boat.",
+ "The object is at 900 feet, where it has been since 1951. One observer watches it and says good night to it."),
 ("Saint Orrin Overlook","Utah","saint-orrin",("Open, daylight only","Restricted. Annual check-ins continue."),
- "The overlook is open from sunrise until dusk, as the ground is uneven and there is no lighting after sunset. During winter hours, the overlook closes at 4:30 p.m., and visitors should allow ten minutes to return to their vehicles.",
- "After sunset, the overlook faces a different valley. In 2003, fourteen people walked out to it and fifteen came back. Personnel must count their party before and after, face the parking lot and ignore the bell.",
- [("What is closed","The overlook after dusk","The overlook after dusk. It has started early this year"),("What is open","Path and overlook, in daylight","Path and overlook, facing the correct valley"),("Next review","February 28, 2027","October 11, with fifteen chairs")]),
+ "The ground is uneven and there is no lighting after sunset. In winter, the overlook closes at 4:30 p.m.",
+ "After sunset, it faces a different valley. In 2003, fourteen people walked out to it and fifteen came back."),
+]
+# The list near the top: link, page, public, cleared
+TASKS=[
+("See what is open today","conditions.html","Roads, trails and hours at each area.","What each site was doing when the night crew went home."),
+("Check the weather","weather.html","Current readings and forecasts near each area.","The weather is real. What it does there is another matter."),
+("Plan a visit","map.html","A map with directions, parking and what to bring.","A map with everything that the public one leaves out."),
+("Report something unusual","report.html","A short form. Every report receives an answer.","A short form. Every report receives an answer, and some of them are true."),
+("Read a case file","records.html","Fifteen released records, from 1951 to today.","Fifteen records. We remember approving ten."),
+("Bring the children","junior-ranger.html","Activities, a pledge and a wooden badge.","They notice more than we do. Take a pencil."),
+("Meet the staff","staff.html","Fourteen people describe their work.","Fourteen people were asked. Fifteen answered."),
+("Find out about working here","join.html","What the work is like and how people come to do it.","You cannot apply. You may already have been noticed."),
 ]
 # Places "under observation" in the cleared view. name, state, case file or None, public, cleared
 OPEN=[
@@ -30,12 +37,6 @@ OPEN=[
 ("Tamsen Ridge","Washington","tamsen-ridge","A historic fire lookout above a rainforest, reached by a trail of three miles.","Empty since 1961. It radios in a weather report every evening, for the next day. Tomorrow will be wet."),
 ("Quill Flat","Texas","quill-flat","Level desert with wide views and a historic boundary marker. Bring plenty of water.","The marker was put back in the right place 31 times. It had never moved. The desert is on its way northeast."),
 ("Lake Ansel","Minnesota","lake-ansel","A quiet lake surrounded by pine forest. Stay off the ice while warning signs are in place.","An ice hut appears each winter, on ice that cannot hold it, with the stove lit. If you are invited in, say that you are on duty."),
-]
-PLAN=[
-("Check for changes","Read the latest <a href=\"notices.html\">notices</a> and <a href=\"conditions.html\">current conditions</a> before you travel. Hours and closures can change with the season, the weather and the needs of wildlife.","Read the <a href=\"notices.html\">alerts</a> and the <a href=\"conditions.html\">night report</a> before you travel. If your visit is already described in one, stay at home."),
-("Follow posted signs","Signs and fences are there for your safety. Please stay on marked trails, and do not enter a closed area even if it appears to be empty.","The signs are not true, but they are correct. If an area appears to be empty, that is why it is closed."),
-("Stay with your party","Agree on a meeting point and a time to return. Count your party when you arrive and again before you leave.","Count your party when you arrive and again before you leave. If the numbers do not match, do not try to correct them yourself."),
-("Leave things where they are","Rocks, plants and old objects are protected on federal land, and should be left as you found them so that others can enjoy them.","Leave everything where it is. Some of it is being kept there, and some of it is keeping something else there."),
 ]
 ABOUT=[
 ("The Department of Anomalous Affairs was established in 1947 with nine employees. It works within the U.S. Department of the Interior and manages areas of federal land that need more attention than a typical park or refuge. Some have unstable ground, protected wildlife or historical objects. Others are simply difficult to reach.",
@@ -62,17 +63,16 @@ REPORTING=[
 READING=[
 ("case-saint-orrin.html","Saint Orrin missing tour group, 2003","A counting error at a scenic overlook, and the visitor safety rules that followed.","Fourteen people went out, and fifteen came back. None of them is lying."),
 ("case-lantern-caves.html","Lantern Caves depth measurements, 1974","A survey of the lower level, and the closure that has been renewed every year since.","Edith Sorrel went down for one last reading. Her line is still tight."),
-("case-harrow-basin.html","Harrow Basin audio survey, 1962","Nine nights of recordings made to study the wind.","It was not the wind. It knew their names."),
+("oral-history.html","Oral history: Thomas Akana","A retired deputy director remembers forty years of field work.","Forty years, one lamp, and a question that no one had asked."),
+("inspector-general.html","Inspector General report, 2026","An independent auditor reviews the Department’s staff, property and spending.","An auditor came to count us, and got it right."),
 ("annual-report.html","Annual report, 2026","The year in figures, including staff, reports and spending.","The year in figures. None of them add up, and all of them are off by one."),
-("handbook.html","Employee handbook","Rules for all personnel, with the year each was added.","The rules, and the years in which we learned them."),
 ]
 def page(v,rows,latest,records):
     listing=lambda items,cls:f'<ul class="listing {cls}">'+"".join(f"<li>{a}{b}</li>" for a,b in items)+"</ul>"
     head=lambda n,s,extra="":f'<h3>{n}</h3><p class="meta">{s}</p>{extra}'
     def closure(c):
-        n,s,slug,st,p,i,facts=c
-        dl="".join(f"<div><dt>{a}</dt><dd>{v(b,d)}</dd></div>" for a,b,d in facts)
-        return head(n,s),f'<p class="status{" open" if st[0].startswith("Open") else ""}">{v(*st)}</p><p>{v(p,i)}</p><dl class="facts closure">{dl}</dl><p><a href="case-{slug}.html">Read the {n} case file</a></p>'
+        n,s,slug,st,p,i=c
+        return f'<h3><a href="case-{slug}.html">{n}</a></h3><p class="meta">{s}</p>',f'<p class="status{" open" if st[0].startswith("Open") else ""}">{v(*st)}</p><p>{v(p,i)}</p>'
     def open_(o):
         n,s,slug,p,i=o
         return f'<h3><a href="case-{slug}.html">{n}</a></h3><p class="meta">{s}</p>',f"<p>{v(p,i)}</p>"
@@ -108,16 +108,28 @@ def page(v,rows,latest,records):
 <div class="int"><div class="wrap">{casetext.countdown()}</div></div>
 <section>
   <div class="wrap">
+    <h2 id="tasks">I want to…</h2>
+    <ul class="tasks">{"".join(f'<li><a href="{h}">{a}</a><p>{v(p,i)}</p></li>' for a,h,p,i in TASKS)}</ul>
+  </div>
+</section>
+<section id="feature" data-feature="{conditions.feature()}" hidden>
+  <div class="wrap">
+    <h2>{v("Around the country today","One site, this morning")}</h2>
+    <div class="feature"></div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
     <h2 id="department">About the Department</h2>
     <div class="lede">{"".join(f"<p>{v(p,i)}</p>" for p,i in ABOUT)}</div>
-    <p><a href="about.html">Read about the Department</a></p>
+    <p><a href="about.html">Read about the Department</a>, or visit the <a href="memorial.html">memorial wall</a>.</p>
 {listing([(f'<h3><a href="office-{s}.html">{n}</a></h3><p class="meta">{v(*k)}</p>',f"<p>{v(p,i)}</p>") for n,s,k,p,i in OFFICES],"offices")}
   </div>
 </section>
 <section id="closures">
   <div class="wrap">
     <h2>{v("Current closures","Active containment sites")}</h2>
-    <p>{v("The following areas are closed or subject to restricted access. Closures protect visitors, wildlife and the land itself. Each one is inspected regularly and reviewed at least once a year, and visitors must comply with all posted signs while it remains in effect.","The following sites are under Department control. A fifth is not listed here, because the public version of this page must not have a gap in it. Personnel must not read this section aloud on site.")}</p>
+    <p>{v("The following areas are closed or subject to restricted access. Each closure is reviewed at least once a year. Select a name to read the case file.","The following sites are under Department control. A fifth is not listed here, because the public version of this page must not have a gap in it. Personnel must not read this section aloud on site.")}</p>
 {rows([closure(c) for c in CLOSURES])}
     <p><a href="map.html">See these on a map</a></p>
   </div>
@@ -130,12 +142,6 @@ def page(v,rows,latest,records):
   </div>
 </section>
 {latest}<section>
-  <div class="wrap">
-    <h2 id="plan">{v("Before you visit","Before you go anywhere")}</h2>
-{listing([(f"<h3>{a}</h3>",f"<p>{v(p,i)}</p>") for a,p,i in PLAN],"plan")}
-  </div>
-</section>
-<section>
   <div class="wrap">
     <h2 id="reporting">Reporting an unusual discovery</h2>
     <p>{v("If you find something on public land that you cannot explain, you can help by leaving it alone and telling the Department. Follow these steps.","Members of the public often find things before we do. These are the instructions they are given, and the ones who follow them are usually fine.")}</p>

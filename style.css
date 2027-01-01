@@ -656,6 +656,48 @@ html[data-view=cleared] .choice[aria-pressed=true]::before{background-image:url(
 .wx-ahead b{grid-area:1/2/3/3;align-self:center;font-size:1.15rem}
 .wx-ahead span{color:var(--muted)}
 
+/* Home page: the list of things to do, and today's area */
+.tasks{list-style:none;margin:1rem 0 0;padding:0;display:grid;column-gap:2.5rem;border-top:2px solid var(--text)}
+.tasks li{position:relative;padding:.8rem 2rem .8rem .25rem;border-bottom:1px solid var(--line)}
+.tasks li::after{content:"";position:absolute;right:.5rem;top:50%;width:.5rem;height:.5rem;border:solid var(--accent);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.tasks li:hover{background:var(--panel)}
+.tasks a{font-weight:700;font-size:1.06rem;text-decoration:none}
+.tasks a::after{content:"";position:absolute;inset:0}
+.tasks li:hover a{text-decoration:underline}
+.tasks p{margin:.1rem 0 0;font-size:.95rem;color:var(--muted)}
+@media(min-width:40rem){.tasks{grid-template-columns:1fr 1fr}}
+@media(min-width:62rem){.tasks{grid-template-columns:repeat(3,1fr)}.tasks:has(li:nth-child(8):last-child){grid-template-columns:repeat(4,1fr);column-gap:1.75rem}}
+.feature{margin-top:1rem;padding-top:1rem;border-top:2px solid var(--text)}
+.feature .wx-now[hidden]{display:none}
+.feature h3{margin:0}
+.feature h3+.meta{margin:0}
+@media(min-width:52rem){.feature{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:3rem}.feature>div{flex:1;max-width:40rem}.feature .wx-now{flex:none;align-self:center;margin:0}}
+.map-weather{padding:.6rem 0;border-top:1px solid var(--line)}
+.map-weather[hidden]{display:none}
+.map-weather strong{font-family:Merriweather,Georgia,serif;font-size:1.5rem}
+.teaser{display:block;margin:.3rem 0 0;font-weight:400;max-width:44rem}
+
+@media(max-width:40rem){.offices>li>p:last-child{display:none}}
+
+/* Buttons that show part of a list */
+.off,.picks[hidden]{display:none!important}
+.picks{margin:1rem 0 1.25rem}
+.picks>div{display:flex;flex-wrap:wrap;gap:.5rem}
+.picks button{min-height:44px;padding:.4rem .9rem;font:inherit;font-size:.97rem;font-weight:600;color:var(--link);background:none;border:1px solid var(--muted);border-radius:4px;cursor:pointer}
+.picks button:hover{background:var(--panel)}
+.picks button[aria-pressed=true]{color:var(--button-text);background:var(--button);border-color:var(--button)}
+.picks p{margin:.6rem 0 0}
+
+/* Cards at Lake Ansel */
+.hand{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.card{display:inline-flex;align-items:center;justify-content:center;width:3.4rem;height:4.7rem;padding:0;font:700 1.3rem Merriweather,Georgia,serif;color:#17212b;background:#fff;border:1px solid #8a949b;border-radius:6px}
+.card.red{color:#a3211b}
+button.card{cursor:pointer}
+button.card:hover{border-color:#17212b;transform:translateY(-4px)}
+.table{display:flex;gap:2rem;margin-top:.75rem}
+.table .meta{display:block;margin-bottom:.35rem}
+[data-advice][hidden],[data-radio][hidden],[data-radio] .meta[hidden]{display:none}
+
 /* Paper: black text on white, with the seal and the fan fiction notices. No menus or buttons */
 @media print{
   html,html[data-view=cleared]{color-scheme:light;--page:#fff;--panel:#fff;--text:#000;--muted:#333;--line:#999;--link:#000;--accent:#000;--field:#fff}

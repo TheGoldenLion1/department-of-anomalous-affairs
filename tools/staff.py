@@ -104,14 +104,15 @@ EDITH=dict(id="edith-sorrel",joined="1951",a=[
  "The company. Two people sit with me at all times, and most of them read very well. Please tell Josie that I would like to know how it ends.",
  "Measure once. Tie it properly. Do not wait up, but leave the light on.",
 ])
+from layout import picks
 def page(v):
     same=lambda x:x if isinstance(x,str) else x[0] if x[0]==x[1] else v(*x)
     out=""; toc=""
     for s in STAFF:
         assert len(s["a"])==len(QUESTIONS)
-        toc+=f'<li><a href="#{s["id"]}">{same(s["name"])}</a><br><span class="meta">{s["job"]}</span></li>'
+        toc+=f'<li data-group="{s["slug"]}"><a href="#{s["id"]}">{same(s["name"])}</a><br><span class="meta">{s["job"]}</span></li>'
         out+=f'''
-      <article class="letter profile" id="{s["id"]}">
+      <article class="letter profile" id="{s["id"]}" data-group="{s["slug"]}">
         <h2>{same(s["name"])}</h2>
         <dl class="facts">
           <div><dt>Position</dt><dd>{s["job"]}</dd></div>
@@ -122,7 +123,7 @@ def page(v):
         {" ".join(f"<h3>{q}</h3> <p>{v(*a)}</p>" for q,a in zip(QUESTIONS,s["a"]))}
       </article>'''
     out+=f'''
-      <article class="letter profile int" id="{EDITH["id"]}">
+      <article data-group="survey-and-mapping" class="letter profile int" id="{EDITH["id"]}">
         <h2>Edith Sorrel</h2>
         <dl class="facts">
           <div><dt>Position</dt><dd>Director, Survey and Mapping</dd></div>
@@ -160,8 +161,9 @@ def page(v):
     <div class="office-main">
       <p>{v("The Department has 235 employees across the country. Some work at headquarters, but most spend their days outdoors, at gates, on trails and in small huts a long way from the nearest town. We asked fourteen of them to tell you about their work in their own words.","Each person was sent the same four questions twice. The first set of answers was for the public. The second was for us. There was no word limit, and none was needed.")}</p>
       <p>{v("Staff photographs are being updated and will be added when they are ready.","A group photograph was taken in the parking lot in September, and it is a good one. Everyone is smiling. It has one more person in it than the parking lot did, at the back, slightly out of focus, holding a lamp. It hangs in the Director’s office.")}</p>
+      {picks("Choose an office",[("","All offices")]+[(s,"Director’s office" if s=="director" else t) for _,t,s,_,_ in DIRECTORS],"[data-group]",".profile","profiles")}
       <h2 id="directors">Directors</h2>
-      <ul class="rows">{"".join(f'<li><div><h3><a href="office-{s}.html">{n}</a></h3><p class="meta">{t}</p></div><p>{v(p,c)}</p></li>' for n,t,s,p,c in DIRECTORS)}</ul>{out}
+      <ul class="rows">{"".join(f'<li data-group="{s}"><div><h3><a href="office-{s}.html">{n}</a></h3><p class="meta">{t}</p></div><p>{v(p,c)}</p></li>' for n,t,s,p,c in DIRECTORS)}</ul>{out}
       <p>{v("Vacancies are filled from within the federal service. Applications are not accepted at this time.","If you have read this far and were not surprised, stay where you are. We will be in touch.")}</p>
     </div>
   </div>

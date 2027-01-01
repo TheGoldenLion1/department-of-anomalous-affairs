@@ -266,6 +266,9 @@ set in the Marvel Cinematic Universe. Spoilers for the cleared view.
 - Lantern Caves: take the night watch. The 4:00 a.m. entry is already written, in pencil.
 - Guidance: get an official explanation. Everything leads to the drainage, and the answers to further questions never end.
 - Weather: real readings from the National Weather Service, and fictional notes that depend on them. Nevada is loaded in the cleared view only.
+- Tamsen Ridge: call the radio. The forecast for tomorrow is real, and the voice says it. If it is wrong, blame the Weather Service. The voice's own report is at 6:00 p.m.
+- Lake Ansel: the public view gives real ice safety advice, so keep it correct. In the cleared view you play a hand of cards, and the hut usually wins. Never show who is playing.
+- Conditions and staff have buttons that show part of the list. The home page shows one public area a day, never Nevada.
 - Keep buttons rare, at most one set on a page, and never on the memorial wall.
 
 ## Records requests and reports

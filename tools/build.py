@@ -195,6 +195,8 @@ page("about.html","About the Department | Department of Anomalous Affairs","What
     <p>{v(*AB.AGENCIES_INTRO)}</p>
 {AB.agencies(v)}
     <p><a href="interagency.html">Read the interagency letters</a></p>
+    <h2>Memorial wall</h2>
+    <p>Eight members of staff have died while serving the Department. Their names are on a stone wall in the entrance hall at headquarters, and the people who worked with them have <a href="memorial.html">written a few words about each</a>.</p>
     <h2 id="questions">Frequently asked questions</h2>
     <p>{v('These are the questions that visitors ask most often. If yours is not here, the pages on <a href="notices.html">Notices</a>, <a href="map.html">closures</a> and <a href="report.html">reports</a> may help. Select a question to read the answer.','These are the approved answers. The second version is for staff, so that they know what they are not saying. Select a question to read it.')}</p>{AB.faq(v)}
     </div>
@@ -246,9 +248,10 @@ TYPES=[
 ]
 kinds=["Incident","Survey","Recovery","Guidance"]
 NO={c["rid"]:c["no"] for c in CS}
+INTRO={c["rid"]:c["intro"] for c in CS}
 SL={c["rid"]:c["slug"] for c in CS}
 dhtml="\n".join(f'''    <details class="doc" id="{i}" data-kind="{k}">
-      <summary><b>{t}</b><span class="meta">{k}, {y}, {p}<br>Case {NO[i]}</span></summary>
+      <summary><b>{t}</b><span class="meta">{k}, {y}, {p}. Case {NO[i]}</span><span class="teaser">{INTRO[i]}</span></summary>
       <div>{b}<p><a href="case-{SL[i]}.html">Open the full case file</a></p></div>
     </details>''' for i,k,t,y,p,b in docs)
 page("records.html","Reading Room | Department of Anomalous Affairs","Released records of the Department of Anomalous Affairs.",f'''

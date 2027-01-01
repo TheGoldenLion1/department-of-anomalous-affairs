@@ -34,3 +34,7 @@ def ticks(results,inner):
     return f'<div data-ticks="{html.escape(json.dumps(results,ensure_ascii=False))}">{inner}</div>'
 def tick(label): return f'<label class="opt js" hidden><input type="checkbox" autocomplete="off"><span>{label}</span></label>'
 RESULT='<p class="result js" aria-live="polite" hidden></p>'
+def picks(label,options,items,counted,noun):
+    """A row of buttons that shows some of a list. items have a data-group; counted are the ones in the total. script.js does the work."""
+    b="".join(f'<button type="button" data-value="{k}" aria-pressed="{"false" if k else "true"}">{t}</button>' for k,t in options)
+    return f'''<div class="picks js" data-picks="{items}" data-counted="{counted}" data-noun="{noun}" hidden><div role="group" aria-label="{label}">{b}</div><p class="meta" role="status"></p></div>'''

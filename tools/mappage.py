@@ -1,4 +1,4 @@
-import json,os
+import html,json,os
 G=json.load(open(os.path.dirname(__file__)+"/map.json"))
 SH={"open":'<circle class="mark open" r="25"/>',"closed":'<path class="mark closed" d="M0-33L33 0L0 33L-33 0Z"/>',"active":'<rect class="mark active" x="-24" y="-24" width="48" height="48"/>',"watch":'<path class="mark watch" d="M0-34L34 26H-34Z"/>',"recovery":'<path class="mark recovery" d="M-15-28H15L30 0L15 28H-15L-30 0Z"/>'}
 SITES=[("harrow","Harrow Basin","Wyoming","closed","active"),("lantern","Lantern Caves","New Mexico","closed","active"),("cold-ferry","Cold Ferry","Alaska","closed","active"),("saint-orrin","Saint Orrin","Utah","open","closed"),("lakebed","Dry lakebed","Nevada",None,"recovery"),
@@ -20,7 +20,7 @@ READ=[
 ("Updates","Survey and Mapping reviews this map whenever a notice is issued. The date of the last review is at the bottom of the page.","Survey and Mapping reviews this map whenever a notice is issued. Corrections should be sent in writing, with a grid reference."),
 ]
 VISIT=[
-("Check the notices","Conditions can change at short notice. Read the <a href=\"notices.html\">current notices</a> on the day you travel, and follow the signs when you arrive.","Conditions can change while they are being read. Read the <a href=\"notices.html\">current alerts</a> twice. If the second reading is different, do not go."),
+("Check the notices","Conditions can change at short notice. Check the <a href=\"weather.html\">weather</a> and the <a href=\"notices.html\">current notices</a> on the day you travel, and follow the signs when you arrive.","Conditions can change while they are being read. Read the <a href=\"notices.html\">current alerts</a> twice. If the second reading is different, do not go."),
 ("Use a current map","Older maps may not show recent changes to trails and roads. Printed maps are available at most visitor centers.","Older maps may show places that have asked to be left off. If a visitor has one, offer to replace it, and send us theirs."),
 ("Tell someone your route","Let someone know where you are going, how many people are with you and when you expect to return.","Let someone know how many of you there are. If they disagree when you get back, believe them."),
 ("Prepare for the conditions","Bring water, warm clothing and a light. Many of these areas are remote and have no staff on site.","Bring water, warm clothing and a light, and a chair if you are staying. Do not bring a tape measure."),
@@ -48,6 +48,7 @@ def body(v):
           <ul>{"".join(row(i,*x) for i,x in enumerate(SITES,1) if i in rng)}
           </ul>
         </div>'''
+    import weather
     a,b=G["pts"]["lakebed"],G["pts"]["saint-orrin"]
     return f'''
 <section class="pagehead">
@@ -76,6 +77,7 @@ def body(v):
       <p class="status" id="map-status"></p>
       <p id="map-desc"></p>
       <dl class="facts" id="map-facts"></dl>
+      <p class="map-weather" id="map-weather" data-stations="{html.escape(json.dumps({k:x[:2] for k,x in weather.STATIONS.items()}))}" hidden></p>
       <p id="map-link"></p>
       <p><a href="#visit">{v("Directions, parking and what to bring","Directions, parking and what to expect")}</a></p>
       <p class="map-back"><a href="#map">Back to the map</a></p>

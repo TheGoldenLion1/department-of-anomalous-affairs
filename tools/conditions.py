@@ -1,7 +1,7 @@
 """The daily conditions page. script.js shows today's date, the winter (November to March) or summer public line,
 and one of five cleared lines, which change each day. Keep hours and seasons in step with the map in script.js."""
 import json,html
-from layout import frame
+from layout import frame,picks
 # name, state, case file, tag (public, cleared), public (winter, summer), five cleared lines. A public line of None is cleared view only
 SITES=[
 ("Harrow Basin","Wyoming","harrow-basin",("Closed","Counting"),
@@ -62,21 +62,39 @@ HOW=[
 ("How conditions are checked","A ranger or site crew looks at the road, the trail and the weather at the start of each day. Conditions are passed to Public Information by radio, and the page is brought up to date.","The night crew writes one line before it goes home. We ask for plain facts. What we get is printed here as it was written, because the person who wrote it was up all night."),
 ("When conditions change","Weather can change faster than this page. If a sign at the site says something different, follow the sign.","If the site says something different, follow the site."),
 ]
+# The lines are numbered in order, public and then cleared, so that every page shows the same one on the same day
+NUMBER={}
+for _s in SITES:
+    for _c in(["pub"] if _s[4] else [])+["int"]: NUMBER[_s[2],_c]=len(NUMBER)
+def js(L): return html.escape(json.dumps(L,ensure_ascii=False))
+def feature():
+    """One public area a day for the home page. script.js chooses it and adds the real weather. Nevada is left out."""
+    import weather,mappage
+    keys={"saint-orrin":"saint-orrin","harrow-basin":"harrow","lantern-caves":"lantern"}
+    out=[]
+    for n,s,slug,tag,pub,cl in SITES:
+        if not pub: continue
+        st,where=weather.STATIONS[keys.get(slug,slug)][:2]
+        out.append(dict(name=n,state=s,slug=slug,tag=tag,pub=pub,int=cl[1] if slug=="harrow-basin" else cl,n=NUMBER[slug,"int"],station=st,where=where,**({"warm":ANSEL} if slug=="lake-ansel" else {})))
+    return js(out)
+def level(tag):
+    """For the buttons: open, limited or closed."""
+    return "closed" if tag in("Closed","") else "open" if tag=="Open" else "limited"
 def page(v):
-    js=lambda L:html.escape(json.dumps(L,ensure_ascii=False))
-    def alt(c,L,warm=None): return f'<span class="{c}" data-alt="{js(L)}"{f""" data-warm="{js(warm)}\"""" if warm else ""}>{L[0]}</span>'
+    def alt(c,slug,L,warm=None): return f'<span class="{c}" data-n="{NUMBER[slug,c]}" data-alt="{js(L)}"{f""" data-warm="{js(warm)}\"""" if warm else ""}>{L[0]}</span>'
     li=""
     for n,s,slug,(tp,tc),pub,cl in SITES:
         assert pub is None or len(pub)==2
         on=' shut' if tp.startswith(("Closed","Partly")) else ''
         assert slug=="harrow-basin" or len(cl)==5
-        text=f"<span class='int'> {cl[0]}</span> "+alt("int",cl[1]) if slug=="harrow-basin" else " "+alt("int",cl,ANSEL if slug=="lake-ansel" else None)
+        text=f"<span class='int'> {cl[0]}</span> "+alt("int",slug,cl[1]) if slug=="harrow-basin" else " "+alt("int",slug,cl,ANSEL if slug=="lake-ansel" else None)
         li+=f'''
-        <li{"" if pub else ' class="int"'}><div><h3><a href="case-{slug}.html">{n}</a></h3><p class="meta">{s}</p><p class="tag{on}">{v(tp,tc) if pub else tc}</p></div><p>{alt("pub",pub) if pub else ""}{text}</p></li>'''
+        <li{"" if pub else ' class="int"'} data-group="{level(tp)}"><div><h3><a href="case-{slug}.html">{n}</a></h3><p class="meta">{s}</p><p class="tag{on}">{v(tp,tc) if pub else tc}</p></div><p>{alt("pub",slug,pub) if pub else ""}{text}</p></li>'''
     rows=lambda L:'<ul class="rows">'+"".join(f"<li><h3>{a}</h3><p>{v(p,i)}</p></li>" for a,p,i in L)+"</ul>"
     body=f'''
       <h2 id="conditions-today">{v("Conditions","Night report")} for <span data-today>today</span></h2>
       <p>{v("Hours are local. Select a name to read more about the area.","One line from each crew, in the order that they were received. They have not been edited.")}</p>
+      {picks("Show",[("","All"),("open","Open"),("limited","Open with limits"),("closed","Closed")],".rows.sites>li",".rows.sites>li","areas")}
       <ul class="rows sites">{li}
       </ul>
       <h2 id="levels">What the labels mean</h2>

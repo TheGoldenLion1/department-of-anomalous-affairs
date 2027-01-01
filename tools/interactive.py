@@ -1,4 +1,4 @@
-"""Buttons in three case files. Each has a public and a cleared side, and nothing is saved or sent. The behavior is in script.js.
+"""Buttons in five case files. Each has a public and a cleared side, and nothing is saved or sent. The behavior is in script.js.
 Keep these rare: one on a page at most, and never on the memorial wall."""
 import html,json
 J=lambda x:html.escape(json.dumps(x,ensure_ascii=False))
@@ -70,5 +70,39 @@ def explain(v):
     <h2>{v("Get an official explanation","Practice giving an explanation")}</h2>
     <p>{v("Choose what you saw or heard, and read the Department’s answer.","Choose what the caller saw. You will be shown what to say, and what to do while you are saying it.")}</p>
     <div class="play" data-explain="{J(data)}" hidden><div class="choices">{buttons}</div><div class="answer" aria-live="polite"></div></div>{NOJS}'''
-PLAY={"saint-orrin":party,"lantern-caves":watch,"staff-guidance":explain}
+# Lake Ansel. Public: a check based on real ice safety advice, so keep it correct. Cleared: a hand of cards. Nobody is ever seen
+ICE=[
+("Less than 4 inches","Stay off the ice. It will not reliably hold a person, even if it looks solid or there are tracks on it."),
+("4 inches or more","Four inches of new, clear ice is the least that is recommended for one person on foot. Ice is rarely the same thickness all over, and white or snow-covered ice is weaker. At Lake Ansel, stay on the shore whenever warning signs are in place."),
+("I have not measured it","Stay off the ice. You cannot tell how strong ice is by looking at it, by the temperature or by who else is on it."),
+("There is already a hut on it","Stay off the ice. A hut does not mean that the ice is safe. Leave the hut alone. Its position has already been reported."),
+]
+CARDS=dict(
+ start="Five cards each, dealt before you arrived. You go first, and then you take turns. The hut plays by holding its card up to the window. The higher card takes the round. The hut takes ties, because it is their table.",
+ win=["You take it. One of the crew thinks that the hut let you have that one.","Yours. The curtain moves, very slightly, in a congratulating sort of way.","You take that one. The lamp flickers."],
+ lose=["The hut takes it. The card was held up quite gently.","Theirs. There is a small cough from across the ice, as if to apologize.","The hut takes it, and turns its card to face you so that you can see that it was fair."],
+ won="You won, {a} rounds to {b}. A plate is put out on the ice with one cookie on it. Dot Lindqvist is 141 games behind and would like to know how you did that.",
+ lost="The hut wins, {b} rounds to {a}. The lamp goes off and on once, which means good game. Nobody on the shore has ever felt bad about losing to it.",
+ again="Deal me in again")
+def ice(v):
+    pick="".join(f'<button type="button" class="choice" aria-pressed="false" data-say="{html.escape(t)}">{b}</button>' for b,t in ICE)
+    return f"""
+    <h2>{v("Check before you step out","Deal me in")}</h2>
+    <p>{v("How thick is the ice? Choose an answer to see the advice.","This is how the winter crew spends its evenings. Play from the shore. Do not go out to collect your winnings.")}</p>
+    <div class="pub play" data-advice hidden><div class="choices">{pick}</div><div class="answer" aria-live="polite"></div></div>
+    <div class="int play" data-cards="{J(CARDS)}"></div>{NOJS}"""
+# Tamsen Ridge. The forecast is real and comes from the National Weather Service when the button is pressed. {names} are filled in by script.js
+RADIO=dict(
+ opening=["Tamsen Ridge. Go ahead.","Tamsen Ridge. Good evening. Go ahead.","Tamsen Ridge. Yes, still here. Go ahead."],
+ wet="A hat would be sensible.",cold="You will want the thicker socks.",fine="It should be a pleasant one.",
+ again=["Tamsen Ridge. It is the same as it was a moment ago. Tomorrow has not changed.","Tamsen Ridge. I do one day at a time, I’m afraid.","Tamsen Ridge. Other than that, it is very quiet up here. Thank you for asking.","Tamsen Ridge. You should get some rest. I will be here."],
+ note=("The forecast is real and comes from the National Weather Service for the area around Forks, Washington.","The forecast is real and comes from the National Weather Service. If it turns out to be wrong, that was them. The voice gives its own report at 6:00 p.m."))
+def radio(v):
+    import weather
+    _,_,lat,lon,_=weather.STATIONS["tamsen-ridge"]
+    return f"""
+    <h2>{v("Tomorrow’s forecast","Ask for tomorrow’s weather")}</h2>
+    <p>{v("Press the button for tomorrow’s forecast near Tamsen Ridge.","The radio is in the cupboard. It is not plugged in. Say who you are, ask nicely and let go of the button.")}</p>
+    <div class="play" data-radio="{J(dict(RADIO,lat=lat,lon=lon))}" hidden><button type="button" class="button">{v("Get the forecast","Call Tamsen Ridge")}</button><div class="answer" aria-live="polite"></div><p class="meta" hidden>{v(*RADIO["note"])}</p></div>{NOJS}"""
+PLAY={"saint-orrin":party,"lantern-caves":watch,"staff-guidance":explain,"lake-ansel":ice,"tamsen-ridge":radio}
 def play(slug,v): return PLAY[slug](v) if slug in PLAY else ""
