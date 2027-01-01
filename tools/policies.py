@@ -41,8 +41,8 @@ REVIEWED={
 "handbook":("December 15, 2026","the Director","Page last reviewed December 15, 2026, by C. Amory. One rule was added during the review. It has been left in."),
 "interagency":("March 3, 2026","Public Information","Page last reviewed March 3, 2026, by J. Whitlock. S.H.I.E.L.D. was not available for comment."),
 "annual-report":("December 24, 2026","Public Information","Page last reviewed December 24, 2026, by J. Whitlock. Checked three times. Three different answers."),
-"index":("December 22, 2026","Public Information","Page last reviewed December 22, 2026, by J. Whitlock. It says nothing. It took all day."),
-"notices":("December 22, 2026","Public Information","Page last reviewed December 22, 2026, by J. Whitlock. Further notices expected."),
+"index":("January 1, 2027","Public Information","Page last reviewed January 1, 2027, by J. Whitlock. It says nothing. It took all day."),
+"notices":("January 1, 2027","Public Information","Page last reviewed January 1, 2027, by J. Whitlock. Further notices expected."),
 "records":("December 22, 2026","Public Information","Page last reviewed December 22, 2026, by J. Whitlock. Interesting parts removed."),
 "report":("December 21, 2026","Public Information","Page last reviewed December 21, 2026, by J. Whitlock. Three reports arrived before the page was opened."),
 "case-bitter-fork":("December 14, 2026","Survey and Mapping","Page last reviewed December 23, 2026, by T. Hadley, who believes that it is still the 21st."),
@@ -50,7 +50,7 @@ REVIEWED={
 "case-tamsen-ridge":("December 18, 2026","Field Operations","Page last reviewed December 24, 2026, by R. Dufresne, in light rain, as expected."),
 "case-quill-flat":("December 17, 2026","Survey and Mapping","Page last reviewed December 24, 2026, by W. Bexley. The marker did not require any changes."),
 "case-lake-ansel":("December 18, 2026","Field Operations","Page last reviewed December 24, 2026, by R. Dufresne, from the shore."),
-"case-marrow-swamp":("December 15, 2026","Field Operations","Page last reviewed December 23, 2026, by R. Dufresne. Towels have been ordered."),
+"case-marrow-swamp":("January 1, 2027","Field Operations","Page last reviewed January 1, 2027, by R. Dufresne. Towels have been ordered."),
 "case-station-island":("December 10, 2026","Field Operations","Page last reviewed December 23, 2026, by R. Dufresne, over tea. The review began at noon."),
 "case-pell-harbor":("December 7, 2026","Field Operations","Page last reviewed December 21, 2026, by R. Dufresne, by lamplight. No lamp was brought."),
 "case-section-40":("December 8, 2026","Field Operations","Page last reviewed December 21, 2026, by J. Whitlock. The review was interrupted by a call."),
@@ -67,7 +67,7 @@ REVIEWED={
 "office-field-operations":("December 9, 2026","Field Operations","Page last reviewed December 9, 2026, by R. Dufresne. Personnel count correct."),
 "office-recovery-and-collections":("December 11, 2026","Recovery and Collections","Page last reviewed December 11, 2026, by H. Pruitt, in person, alone."),
 "office-survey-and-mapping":("December 16, 2026","Survey and Mapping","Page last reviewed December 16, 2026, by W. Bexley. Corrections were already made when the page was opened."),
-"map":("December 21, 2026","Survey and Mapping","Page last reviewed December 21, 2026, by W. Bexley. One location has moved. The map has not."),
+"map":("January 1, 2027","Survey and Mapping","Page last reviewed January 1, 2027, by W. Bexley. One location has moved. The map has not."),
 }
 def reviewed(f,v):
     if f in("404.html","search.html") or f.startswith("file-"): return ""

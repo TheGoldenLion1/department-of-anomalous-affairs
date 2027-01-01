@@ -154,7 +154,7 @@ set in the Marvel Cinematic Universe. Spoilers for the cleared view.
 - Bitter Fork Trail: on October 20, 1953, six inspectors set out ten minutes apart and came back over three days. The fifth came back ten minutes
   before setting out. By their own watches, all took four hours. A hiker says good afternoon to people, in 1953 and in 2026. Never say who it is.
   The staircase has fourteen steps and nothing at the top. In 2018, nobody who was on the trail vanished.
-- Marrow Swamp: one line of bare footprints on the first of every month since March 1984 (514 by December 2026), each from a different person, always
+- Marrow Swamp: one line of bare footprints on the first of every month since March 1984 (515 by January 1, 2027; add one on the first of each month), each from a different person, always
   walking out and never in. A towel is left for them, used and hung up again. The car keys are on the towel hook. Never say who they are.
 
 - **Tamsen Ridge, Quill Flat, Lake Ansel and Hollis Gap have nothing to do with Edith, or with each other.** Keep it that way.
@@ -276,6 +276,9 @@ set in the Marvel Cinematic Universe. Spoilers for the cleared view.
 - What the voice at Harrow Basin is, and why it needed to know that everyone was there.
 
 ## Coming up
+
+- **January 4, 2027:** the two new offices open. Change "opens January 4" wording, and mark notice 2027-01 as ended. The New Year greeting
+  on the home page hides itself that day. Notice numbers started again at 2027-01; the 2026 annual report still counts only 2026 notices.
 
 - **March 9, 2027:** the Harrow Basin countdown reaches zero. It began at 85 on
   December 14, 2026, and drops by one each day. Post a notice that day.

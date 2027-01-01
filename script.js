@@ -153,9 +153,9 @@ function lastNumber(now = new Date()) {
 }
 document.querySelectorAll("[data-count]").forEach(el => { el.textContent = lastNumber(); });
 
-// Holiday greeting on the home page: December 20, 2026, through January 1, 2027, on the visitor's device.
+// New Year greeting on the home page: January 1 through 3, 2027, on the visitor's device.
 const greeting = document.querySelector("#greeting");
-if (greeting) greeting.hidden = !(Date.now() >= new Date(2026, 11, 20) && Date.now() < new Date(2027, 0, 2));
+if (greeting) greeting.hidden = !(Date.now() >= new Date(2027, 0, 1) && Date.now() < new Date(2027, 0, 4));
 
 // Map page. Each pair is [public text, cleared text].
 const mapSites = {
@@ -227,7 +227,7 @@ const mapSites = {
     title: "Marrow Swamp", state: "Georgia", file: "case-marrow-swamp.html",
     status: ["Open", "Under observation. One set of footprints."],
     desc: ["Wetland with a raised boardwalk and good views of wading birds. Visitors must remain on the boardwalk at all times and should take care in winter, when boards may be slippery.",
-      "A line of bare footprints begins in the middle of the swamp and leads out. A new set appears each month and stops at the parking area. This month they stopped beside a car."],
+      "A line of bare footprints begins in the middle of the swamp and leads out. A new set appears each month and stops at the parking area. On January 1 they stopped beside a car and waited."],
     facts: [["Access", "Boardwalk only", "Boardwalk only. Look down first"], ["Hours", "Sunrise to sunset", "Sunrise to sunset"], ["Facilities", "Boardwalk, handrails, parking", "Boardwalk, handrails. One parking space is taken"],
       ["Last inspected", "December 1, 2026", "December 1. Smaller this month"], ["First recorded", "1984", "1984"]]
   },

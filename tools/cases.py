@@ -305,7 +305,7 @@ PAPER={ # form, office, revised (public copy), revised (cleared copy)
 "cold-ferry":("DOA Form 12, Incident","Field Operations","September 2, 1951","August 14, 2026"),
 "harrow-basin":("DOA Form 20, Survey","Survey and Mapping","October 1, 1962","December 18, 2026"),
 "bitter-fork":("DOA Form 20, Survey","Survey and Mapping","November 2, 1953","December 23, 2026"),
-"marrow-swamp":("DOA Form 12, Incident","Field Operations","June 4, 1984","December 23, 2026"),
+"marrow-swamp":("DOA Form 12, Incident","Field Operations","June 4, 1984","January 1, 2027"),
 "hollis-gap":("DOA Form 12, Incident","Field Operations","May 1, 1958","December 21, 2026"),
 "tamsen-ridge":("DOA Form 12, Incident","Field Operations","November 6, 1961","December 24, 2026"),
 "quill-flat":("DOA Form 20, Survey","Survey and Mapping","April 20, 1978","December 24, 2026"),
@@ -393,7 +393,7 @@ EXHIBITS={
  ("Fish, one","A sample taken to record species in the lake.","Left on the shore in 2015 on a clean plate, cooked. It is not a species that lives in the lake. The crew reports that it was very good."),
 ],
 "marrow-swamp":[
- ("Plaster casts, 1984 to present", "Casts of footprints found beside the boardwalk, which are kept for training.", "There are 514, one for each month, and no two match. They are stored in order, and all of them are kept facing the door."),
+ ("Plaster casts, 1984 to present", "Casts of footprints found beside the boardwalk, which are kept for training.", "There are 515, one for each month, and no two match. They are stored in order, and all of them are kept facing the door."),
  ("Map of the boardwalk", "Shows the boardwalk, the viewing platform and the parking area.", "The starting point is marked for every line, and it is always the same place, to within an inch. Divers have looked. There is nothing there, but the water is a little warmer."),
  ("Towels, box of twelve", "Cleaning supplies. Not considered relevant.", "White cotton. One is used each month and is returned damp. In 2003, one was returned folded, with a pressed flower inside it."),
  ("Audio recording, May 1, 1984", "A recording made overnight, containing frogs, insects and footsteps on the boardwalk.", "Footsteps at 4:00 a.m. Two voices say good morning. A third says: is it? The tape was made by two people, who agree that only one of them was answered."),

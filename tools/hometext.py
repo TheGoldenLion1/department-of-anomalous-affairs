@@ -24,7 +24,7 @@ OPEN=[
 ("Pell Harbor","Maine","pell-harbor","A former lighthouse station with a level harbor path. Open all year, from sunrise to sunset.","The lighthouse was taken down in 1938. Its light is still on, and boats may follow it."),
 ("Station Island","Michigan","station-island","A small island with one trail and a picnic area. Boats may land after noon.","Not there between dawn and noon. Its one resident is friendly and has not mentioned it."),
 ("Bitter Fork Trail","West Virginia","bitter-fork","A forest trail with several stream crossings. Allow extra time for the return walk.","Four miles long on the way in and six on the way out. An inspector was gone for two days. It was a day trip."),
-("Marrow Swamp","Georgia","marrow-swamp","A raised boardwalk with good views of wading birds, best in the early morning.","A new line of bare footprints leads out of the swamp each month. This month they were smaller."),
+("Marrow Swamp","Georgia","marrow-swamp","A raised boardwalk with good views of wading birds, best in the early morning.","A new line of bare footprints leads out of the swamp each month. The latest stopped beside a parked car and waited."),
 ("Section 40","Kansas","section-40","One square mile of open grassland. Please close every gate behind you.","A telephone rings in an empty field. If it does not stop after twelve rings, be polite and tell her the date."),
 ("Hollis Gap","Pennsylvania","hollis-gap","A level path along a former railroad, with a historic station. The waiting room is closed for repairs.","The last train left in 1957. One passenger is still waiting, very politely, for the one after it."),
 ("Tamsen Ridge","Washington","tamsen-ridge","A historic fire lookout above a rainforest, reached by a trail of three miles.","Empty since 1961. It radios in a weather report every evening, for the next day. Tomorrow will be wet."),
@@ -81,7 +81,7 @@ def page(v,rows,latest,records):
     # The greeting is hidden until script.js checks the date. The dates are in script.js
     return f'''
 <div class="greeting" id="greeting" hidden>
-  <div class="wrap"><p><strong>Happy holidays{v(" from the Department of Anomalous Affairs."," to everyone on duty, and to the one in pencil.")}</strong> {v("Offices are closed on December 25 and January 1.","The kettle is on at every site.")} <a href="notices.html#n-2026-25">{v("View holiday hours","See who is on duty")}</a></p></div>
+  <div class="wrap"><p><strong>Happy New Year{v(" from the Department of Anomalous Affairs."," to everyone on duty, and to the one in pencil.")}</strong> {v("Offices reopen on Monday, January 4.","The kettle is on at every site.")} <a href="notices.html#n-2027-01">{v("View hours","See how the night went")}</a></p></div>
 </div>
 <section class="hero">
   <div class="wrap">
