@@ -245,12 +245,13 @@ set in the Marvel Cinematic Universe. Spoilers for the cleared view.
 - The secret: at nine o'clock on May 10, 1974, Edith came to Akana's door and borrowed a lamp. Akana had called off the survey, knew what it was for and lent it anyway.
   The last thing Akana said to her was "Take your time." The lamp is not on the sign-out sheet, and nobody had ever asked.
 - It was Akana's father's lamp, with a handle wrapped in fishing line. It is the lamp in the September 2026 photograph. Akana recognizes the lamp, and nobody says who is holding it.
+- Edith hums the same four notes when she measures. The night watch sometimes hears humming, and there are no pipes. Asked about the second director, Akana goes to get some water.
 - One pull on a line means hello. Two means bring me up. Edith has never given two. Keep that for the bigger ending.
 - Josie read the interview aloud at the gate on December 8. The answer was one pull, and a very long one.
 
 ## Current conditions, Junior Rangers and the memorial wall
 
-- Current conditions: one line a day from each night crew. They are small and mostly kind. Some are only weather. Nevada is cleared view only.
+- Current conditions: one line a day from each night crew, repeating every five days. They are small and mostly kind. Some are only weather. Nevada is cleared view only.
 - Junior Rangers: started in 1976, and children's answers are more accurate than the surveyors'. The pledge was written by a nine-year-old in 1977.
   About once a summer a child at Lantern Caves ties Edith's knot and says that the lady showed them. One 2026 sheet gives an age of "it depends what year it is".
   Ruth Calloway has her badge from 1996 and waited seventeen years for someone to write down what she saw.

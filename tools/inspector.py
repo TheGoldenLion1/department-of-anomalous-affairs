@@ -12,6 +12,8 @@ BRIEF=[
 WHY=[
 ("Each agency is reviewed from time to time to confirm that public money is spent as intended. The Department had not been reviewed since 1983. It was selected because its spending on fences is high for an agency of its size.",
  "The Department had not been reviewed since 1983. The file from that year is one page long. It says that everything is in order, and that the reviewer would like to stay. I took this for a joke, and then I was shown the clock they were given when they retired."),
+("The review asked three questions: whether the Department knows who it employs, whether it can find what it owns, and whether it pays a fair price for what it buys. The auditor was given a desk, a set of keys and access to all financial records.",
+ "I set myself three questions. Does the Department know who works for it? Can it find what it owns? Does it pay a fair price? The answers are no, yes and yes, and I had been so sure that it would be the other way around. I was given a desk. It had my name on it already, spelled correctly, in a frame that was not new."),
 ]
 SCOPE=[
 ("Personnel","Staff lists, timesheets and payroll records were compared for all 235 employees.","I compared the staff list with the staff. This is normally the easy part."),
@@ -20,19 +22,21 @@ SCOPE=[
 ("Site visits","The auditor visited headquarters, one storage building and three field sites.","I asked to choose the sites myself. I was told that this was fine, and that my room at the first one was ready."),
 ]
 DIARY=[
-("September 8","An opening meeting was held with the Director and the directors of the other four offices. The purpose and timing of the review were explained.",
+("September 8","An opening meeting was held with the Director and the directors of the other four offices. The purpose and timing of the review were explained, and a list of the documents needed was handed over. Most of them were supplied the same afternoon.",
  "There were five people and six chairs, so I sat in the sixth. Nobody spoke. Director Amory looked at the chair, then at me, and sent out for a seventh. I was very politely moved."),
-("September 10","The staff list was compared with attendance and payroll records at headquarters.",
+("September 10","The staff list was compared with attendance and payroll records at headquarters. Staff at field sites were confirmed by radio, with the help of their supervisors.",
  "I counted the employees and got 236. I thought that I had included myself, and counted again without me. 236. I then included myself, to see what would happen, and got 237. I went for a walk."),
-("September 15","The boundary fence at Harrow Basin was inspected and compared with invoices.",
+("September 15","The boundary fence at Harrow Basin was inspected by vehicle and compared with invoices for posts, wire and gates. Two sections that were being replaced were seen in progress.",
  "I was asked to leave my badge in the truck. I drove beside the fence for most of the morning, and it is all there. At noon I asked why it faces inward. The crew member said, “So do we,” and offered me half a sandwich."),
-("September 17","Night staffing at Lantern Caves was observed, and overtime records were reviewed.",
+("September 17","Night staffing at Lantern Caves was observed for part of a shift, and overtime records were reviewed. Two people are needed at all times for safety.",
  "The Department pays two people, all night, every night, to watch a rope. I had come to question this cost. I sat with them from eleven until two. Nothing happened. I have withdrawn the question, and I would like it noted that two may not be enough."),
-("September 22","The sample of 60 objects was inspected in secure storage.",
+("September 21","Supplies, kitchens and meeting rooms at headquarters were inspected. Furniture was counted and compared with purchase records.",
+ "I was counting chairs and took a wrong turn. I found a room with a lamp, a clock that was right and twelve more of them, one with a coat over it. It was the most restful room that I have been in all year, and I stayed longer than I should have. In the corridor I met Owen Marsh, who was carrying a plan of the building and wanted to know which way I had come. I pointed. We both looked at the wall for a while."),
+("September 22","The sample of 60 objects was inspected in secure storage with the help of the office director. Each object was compared with its photograph and catalog entry.",
  "All sixty were present, and all but one were facing the wall. Harold Pruitt said good morning to it, asked me to do the same and turned it around. In my notes for that room I have written “good morning”, twice. I said it once."),
-("September 24","The auditor assisted with a staff photograph in the parking lot.",
+("September 24","The review of records was completed. In the afternoon, the auditor helped with a staff photograph in the parking lot.",
  "As the only person who did not work there, I was asked to take it. I counted them through the lens before I pressed the button, which is a habit. I have since been sent a print. I counted that as well."),
-("September 25","A closing meeting was held, and the draft findings were discussed.",
+("September 25","A closing meeting was held, and the draft findings were discussed. The Department corrected two dates and asked for no other changes.",
  "I was asked whether I had any questions. I had one. Director Amory got up and closed the door before she answered it. The answer is not in this report. The careful reader will notice that the question is not, either."),
 ]
 # title, (public text, cleared text), (public recommendation, cleared recommendation)
@@ -77,7 +81,9 @@ REPLY=[
 ("We agree with five of the six recommendations. On the first, we believe that the present arrangement causes no harm, and we will consider it again when the printer is replaced.","On the first recommendation, the answer is no. The staff list is correct. It has been correct since 1974, and it is everything else that needs to catch up."),
 ("The Department will report on the two remaining actions by June 30, 2027.","You asked me one question and did not write it down. I am grateful. You would have made a good surveyor."),
 ]
-AFTER=[("The Office of Inspector General will confirm in the summer of 2027 that the remaining actions are complete. No further review is planned.","I have been asked by my own office whether the Department should be investigated. I said no. I said that it should be given whatever it asks for, and a little more for chairs."),
+AFTER=[("The Office of Inspector General will confirm in the summer of 2027 that the remaining actions are complete. No further review is planned. The Office thanks the Department’s staff for their time, their patience and a great deal of tea.","I have been asked by my own office whether the Department should be investigated. I said no. I said that it should be given whatever it asks for, and a little more for chairs."),
+("Any change to the status of the two open recommendations will be shown in the table on this page.",
+ "They asked what I had learned. I said that when the count is wrong, you should count again before you decide who made the mistake. My supervisor wrote that down as a training need."),
 ]
 def page(v):
     assert sum(c[1] for c in COSTS)==TOTAL and len(FINDINGS)==len(ACTIONS)==6
@@ -92,7 +98,7 @@ def page(v):
     ("brief","Results in brief",P(BRIEF)),
     ("why","Why the review was carried out",P(WHY)),
     ("scope","What was reviewed",rows(SCOPE)),
-    ("fieldwork",v("Fieldwork","Auditor’s notes"),f'<p>{v("Fieldwork took three weeks. The main steps are listed in date order.","These notes were left out of the public copy. The auditor asked for them to be kept.")}</p>'+rows(DIARY)),
+    ("fieldwork",v("Fieldwork","Auditor’s notes"),f'<p>{v("Fieldwork took three weeks and was carried out at headquarters, in storage and at three field sites. These are the main steps.","These notes were left out of the public copy. The auditor asked for them to be kept.")}</p>'+rows(DIARY)),
     ("findings","Findings and recommendations",finds),
     ("actions","Progress on recommendations",f'<p>{v("The table shows the position on December 18, 2026.","The table shows the position on December 18, 2026, when it was last considered safe to ask.")}</p>'+acts),
     ("costs","Costs questioned",f'<p>{v("The auditor asked the Department to explain the following costs for the 2026 fiscal year. All were found to be reasonable, and none has to be repaid.","I questioned four costs. In each case I was given an answer, and in each case I wished that I had not been so sharp about it.")}</p>'+costs+f'<p class="meta tablenote">{v("Note: Amounts are rounded to the nearest dollar.","Note: The total is one dollar too high. Each time that we counted, there was a silver dollar on the table beside the tea. It has been put toward the chairs.")}</p>'),

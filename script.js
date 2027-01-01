@@ -159,7 +159,8 @@ function showConditions(now = new Date()) {
     el.textContent = now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
   });
   document.querySelectorAll("[data-alt]").forEach((el, i) => {
-    const lines = JSON.parse(el.dataset.alt);
+    const warm = el.dataset.warm && now.getMonth() > 2 && now.getMonth() < 11; // Lake Ansel has no ice from April to November
+    const lines = JSON.parse(warm ? el.dataset.warm : el.dataset.alt);
     el.textContent = lines[el.classList.contains("pub") ? Number(summer) : (day + i) % lines.length];
   });
 }
