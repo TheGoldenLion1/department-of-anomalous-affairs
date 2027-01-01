@@ -32,6 +32,10 @@ from the `main` branch. No installs are needed.
 - `tools/handbook.py`: the rules in the employee handbook
 - `tools/handbooktext.py`: the guidance under each rule, and the opening and closing sections
 - `tools/join.py`: the Join page. Never add an application form or contact details, and keep the note at the top
+- `tools/conditions.py`: the current conditions page. The date, season and nightly lines change by themselves (`showConditions` in `script.js`)
+- `tools/junior.py`: the Junior Ranger page. The advice on getting lost is real, so keep it correct. Never collect anything from children
+- `tools/memorial.py`: the memorial wall. The names are ordinary and the same in both views. Keep them that way
+- `tools/layout.py`: the frame that these three pages share
 - `tools/inspector.py`: the Inspector General report. The public costs must add up and the cleared ones must not
 - `tools/oralhistory.py`: the interview with Thomas Akana
 - `tools/interagency.py`: letters to and from the other Marvel agencies

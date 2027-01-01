@@ -151,6 +151,19 @@ function lastNumber(now = new Date()) {
   const left = Math.round((Date.UTC(2027, 2, 9) - Date.UTC(day.getFullYear(), day.getMonth(), day.getDate())) / 86400000);
   return Math.min(85, Math.max(0, left));
 }
+// Current conditions: today's date, the winter (November to March) or summer line, and a cleared line that changes each day.
+function showConditions(now = new Date()) {
+  const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  const summer = now.getMonth() > 2 && now.getMonth() < 10;
+  document.querySelectorAll("[data-today]").forEach(el => {
+    el.textContent = now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  });
+  document.querySelectorAll("[data-alt]").forEach((el, i) => {
+    const lines = JSON.parse(el.dataset.alt);
+    el.textContent = lines[el.classList.contains("pub") ? Number(summer) : (day + i) % lines.length];
+  });
+}
+showConditions();
 document.querySelectorAll("[data-count]").forEach(el => { el.textContent = lastNumber(); });
 
 // New Year greeting on the home page: January 1 through 3, 2027, on the visitor's device.

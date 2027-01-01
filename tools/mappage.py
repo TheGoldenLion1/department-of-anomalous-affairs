@@ -85,7 +85,7 @@ def body(v):
 <section>
   <div class="wrap">
     <h2 id="visit"><span id="visit-title"></span>: {v("visitor details","details for personnel")}</h2>
-    <p>{v("Details change with the location selected above. Distances and times are approximate. Check the <a href=\"notices.html\">notices</a> before you travel.","Details change with the location selected above, and sometimes on their own. Distances are correct for the way in.")}</p>
+    <p>{v("Details change with the location selected above. Distances and times are approximate. Check the <a href=\"conditions.html\">current conditions</a> and <a href=\"notices.html\">notices</a> before you travel.","Details change with the location selected above, and sometimes on their own. Distances are correct for the way in.")}</p>
     <ul class="rows" id="map-visit"></ul>
   </div>
 </section>

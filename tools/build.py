@@ -11,10 +11,10 @@ OUT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/"
 # The menu at the top of every page: address, heading, then the links that its arrow opens. Never list the hidden file.
 NAV=[
 ("index.html","Home",[]),
-("about.html","About the Department",[("about.html#mission","Mission"),("about.html#work","What we do"),("about.html#authority","Authority and jurisdiction"),("about.html#history","History"),("staff.html","Meet our staff"),("about.html#agencies","Other agencies"),("about.html#questions","Common questions")]),
+("about.html","About the Department",[("about.html#mission","Mission"),("about.html#work","What we do"),("about.html#authority","Authority and jurisdiction"),("about.html#history","History"),("staff.html","Meet our staff"),("memorial.html","Memorial wall"),("about.html#agencies","Other agencies"),("about.html#questions","Common questions")]),
 ("about.html#offices","Offices",[("office-director.html","Office of the Director"),("office-field-operations.html","Field Operations"),("office-recovery-and-collections.html","Recovery and Collections"),("office-survey-and-mapping.html","Survey and Mapping"),("office-public-information.html","Public Information"),("office-visitor-services.html","Visitor Services"),("office-facilities-and-grounds.html","Facilities and Grounds")]),
 ("records.html","Reading Room",[("records.html","Case files"),("annual-report.html","2026 annual report"),("inspector-general.html","Inspector General report"),("interagency.html","Interagency letters"),("oral-history.html","Oral history"),("handbook.html","Employee handbook"),("records-requests.html","Records Requests")]),
-("map.html","Map",[("map.html","Closures and visitor map"),("index.html#closures","Current closures"),("map.html#visit","Visitor details"),("office-visitor-services.html","Lost property")]),
+("map.html","Map",[("map.html","Closures and visitor map"),("index.html#closures","Current closures"),("conditions.html","Current conditions"),("map.html#visit","Visitor details"),("junior-ranger.html","Junior Rangers"),("office-visitor-services.html","Lost property")]),
 ("notices.html","Notices",[("notices.html","Current notices"),("notices.html#earlier","Earlier notices"),("notices.html#about-notices","About notices")]),
 ("join.html","Join",[("join.html#careers","Careers"),("join.html#transfers","Transfers from other agencies"),("join.html#graduates","Recent graduates"),("join.html#veterans","Veterans"),("join.html#volunteer","Volunteers")]),
 ("report.html","Submit a Report",[("index.html#reporting","What to do first"),("report.html#form","Report an observation"),("report.html#what","What to report"),("report.html#after","After you report"),("report.html#recent","Recent reports")]),
@@ -22,7 +22,8 @@ NAV=[
 def section(f):
     """The heading in the top menu that a page belongs to."""
     if f.startswith("office-"): return "about.html#offices"
-    if f.startswith("staff"): return "about.html"
+    if f.startswith(("staff","memorial")): return "about.html"
+    if f.startswith(("conditions","junior-")): return "map.html"
     if f.startswith(("case-","annual-","inspector-","interagency","oral-","handbook","records-requests")): return "records.html"
     return f
 def menu(f):
@@ -38,11 +39,11 @@ def r(t): return f'<span class="pub"><span class="bar" aria-hidden="true">{t}</s
 SITE="https://thegoldenlion1.github.io/department-of-anomalous-affairs/"
 # The directory at the bottom of every page. Add new pages here. Never list the hidden file.
 FOOTER=[
-("The Department",[("about.html#mission","Mission"),("about.html#work","What we do"),("about.html#name","Name and purpose"),("about.html#authority","Authority and jurisdiction"),("about.html#history","History"),("staff.html","Meet our staff"),("about.html#agencies","Other agencies")]),
+("The Department",[("about.html#mission","Mission"),("about.html#work","What we do"),("about.html#name","Name and purpose"),("about.html#authority","Authority and jurisdiction"),("about.html#history","History"),("staff.html","Meet our staff"),("memorial.html","Memorial wall"),("about.html#agencies","Other agencies")]),
 ("Offices",[("about.html#offices","All offices"),("office-director.html","Office of the Director"),("office-field-operations.html","Field Operations"),("office-recovery-and-collections.html","Recovery and Collections"),("office-survey-and-mapping.html","Survey and Mapping"),("office-public-information.html","Public Information"),("office-visitor-services.html","Visitor Services"),("office-facilities-and-grounds.html","Facilities and Grounds")]),
 ("Case files",[("case-cold-ferry.html","Cold Ferry"),("case-bitter-fork.html","Bitter Fork Trail"),("case-station-island.html","Station Island"),("case-hollis-gap.html","Hollis Gap"),("case-tamsen-ridge.html","Tamsen Ridge"),("case-harrow-basin.html","Harrow Basin"),("case-pell-harbor.html","Pell Harbor"),("case-lantern-caves.html","Lantern Caves"),("case-quill-flat.html","Quill Flat"),("case-section-40.html","Section 40"),("case-marrow-swamp.html","Marrow Swamp"),("case-lakebed-compass.html","Brass compass"),("case-lake-ansel.html","Lake Ansel"),("case-saint-orrin.html","Saint Orrin Overlook"),("case-staff-guidance.html","Guidance on public inquiries")]),
 ("Records",[("records.html","Reading Room"),("annual-report.html","2026 annual report"),("inspector-general.html","Inspector General report"),("interagency.html","Interagency letters"),("oral-history.html","Oral history"),("handbook.html","Employee handbook"),("records-requests.html","Records Requests")]),
-("Public lands",[("index.html#closures","Current closures"),("map.html","Closures and visitor map"),("notices.html","Notices"),("office-visitor-services.html","Lost property"),("about.html#questions","Common questions")]),
+("Public lands",[("index.html#closures","Current closures"),("map.html","Closures and visitor map"),("conditions.html","Current conditions"),("notices.html","Notices"),("junior-ranger.html","Junior Rangers"),("office-visitor-services.html","Lost property"),("about.html#questions","Common questions")]),
 ("Join",[("join.html#careers","Careers"),("join.html#transfers","Transfers"),("join.html#graduates","Recent graduates"),("join.html#veterans","Veterans"),("join.html#volunteer","Volunteers")]),
 ("Report",[("index.html#reporting","What to do first"),("report.html","Submit a report"),("report.html#what","What to report"),("report.html#after","After you report"),("report.html#recent","Recent reports")]),
 ]
@@ -327,6 +328,10 @@ import staff
 page("staff.html","Meet our staff | Department of Anomalous Affairs","Profiles of people who work at the Department of Anomalous Affairs.",staff.page(v))
 import join
 page("join.html","Join | Department of Anomalous Affairs","How people come to work at the Department of Anomalous Affairs.",join.page(v))
+import conditions,junior,memorial
+page("conditions.html","Current conditions | Department of Anomalous Affairs","Daily conditions at areas managed by the Department of Anomalous Affairs.",conditions.page(v))
+page("junior-ranger.html","Junior Rangers | Department of Anomalous Affairs","Activities for young visitors from the Department of Anomalous Affairs.",junior.page(v))
+page("memorial.html","Memorial wall | Department of Anomalous Affairs","The memorial wall of the Department of Anomalous Affairs.",memorial.page(v))
 import inspector
 page("inspector-general.html","Inspector General report, 2026 | Department of Anomalous Affairs","An independent review of the Department of Anomalous Affairs.",inspector.page(v))
 import oralhistory

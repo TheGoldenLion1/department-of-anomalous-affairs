@@ -248,6 +248,16 @@ set in the Marvel Cinematic Universe. Spoilers for the cleared view.
 - One pull on a line means hello. Two means bring me up. Edith has never given two. Keep that for the bigger ending.
 - Josie read the interview aloud at the gate on December 8. The answer was one pull, and a very long one.
 
+## Current conditions, Junior Rangers and the memorial wall
+
+- Current conditions: one line a day from each night crew. They are small and mostly kind. Some are only weather. Nevada is cleared view only.
+- Junior Rangers: started in 1976, and children's answers are more accurate than the surveyors'. The pledge was written by a nine-year-old in 1977.
+  About once a summer a child at Lantern Caves ties Edith's knot and says that the lady showed them. One 2026 sheet gives an age of "it depends what year it is".
+  Ruth Calloway has her badge from 1996 and waited seventeen years for someone to write down what she saw.
+- Memorial wall: eight people, 1949 to 2011, none of them taken by anything strange. This is the one page that is never a joke.
+  A space was left in 1974, because Akana sent the stonecutter home. Two later orders came back marked "early".
+  In 2018, 116 names were put up on cards and not carved. In October 2023 each person took down their own.
+
 ## Records requests and reports
 
 - 2026 requests: 71 no matching record, 58 under review, 34 withheld, 1 referred to the Director. Total 164.
@@ -309,7 +319,7 @@ set in the Marvel Cinematic Universe. Spoilers for the cleared view.
   - Edith Sorrel is read last. The gap lasts eleven minutes. Nobody at the fence hears a reply, but the voice says "thank you" and stops.
   - Public version: trail maintenance at Harrow Basin is complete.
   - Never reveal what the question was, whose voice it is, or whether Edith answered.
-  - On the day, update: a new notice, the Harrow Basin case file, home page, map, Ray's office page and these notes.
+  - On the day, update: a new notice, the Harrow Basin case file, home page, map, current conditions, Ray's office page and these notes.
 - The home page, the Harrow Basin file and the map show the day's number in the cleared view. `lastNumber()` in `script.js` works it out from the
   date on the visitor's device. It changes at 3:00 a.m. and stays at zero after March 9, so replace it when the notice is posted.
 - Hints already on the site (cleared view): the staff list came back with notes on how to say each name; Ray has been practicing one word;
