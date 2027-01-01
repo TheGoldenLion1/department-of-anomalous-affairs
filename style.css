@@ -601,6 +601,7 @@ html:not(.js) .nudge{display:none}
 
 /* Weather page */
 .wx-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;margin:0 0 1rem}
+#wx-update[hidden]{display:none}
 .wx-pin{cursor:pointer}
 .wx-pin .hit{fill:transparent}
 .wx-pin rect{fill:#17212b;stroke:#fff;stroke-width:2}

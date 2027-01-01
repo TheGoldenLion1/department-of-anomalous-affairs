@@ -46,7 +46,7 @@ def page(v):
 <section class="wxpage">
   <div class="wrap map-wrap">
     <div>
-      <p class="wx-bar"><span id="wx-status" role="status">Weather has not been loaded yet.</span> <button type="button" class="button" id="wx-update" hidden>Update now</button></p>
+      <p class="wx-bar"><span id="wx-status" role="status">Loading readings. If this message does not change in a few seconds, please reload the page.</span> <button type="button" class="button" id="wx-update" hidden>Update now</button></p>
       <noscript><p>The readings need JavaScript. Real forecasts are available at <a href="https://www.weather.gov/">weather.gov</a>.</p></noscript>
       <svg class="map-svg" viewBox="0 0 975 610" aria-hidden="true">
         <path class="map-land" d="{M.G["land"]}"/>

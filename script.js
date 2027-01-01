@@ -656,7 +656,7 @@ if (weatherPage) {
   const cleared = () => root.dataset.view === "cleared";
   const wanted = () => Object.values(sites).filter(site => !site.cleared || cleared());
   const get = async path => {
-    const reply = await fetch(API + path, { signal: AbortSignal.timeout(15000) });
+    const reply = await fetch(API + path, { signal: AbortSignal.timeout?.(15000) });
     if (!reply.ok) throw new Error(`Weather service: ${reply.status}`);
     return reply.json();
   };
@@ -759,11 +759,15 @@ if (weatherPage) {
     }
     if (loadedAt && wanted().some(site => !site.now)) load();
   });
-  // Nothing is requested until the page is on the screen. This matters for the single-file copy, which holds every page.
-  new IntersectionObserver((entries, observer) => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    observer.disconnect();
+  // The weather loads as soon as the page is open. The single-file copy holds every page, so there it waits until this one is chosen.
+  const begin = () => {
     load();
     setInterval(() => { if (!document.hidden && weatherPage.offsetParent) load(); }, 15 * 60000);
+  };
+  if (weatherPage.offsetParent) begin();
+  else new IntersectionObserver((entries, observer) => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    begin();
   }).observe(weatherPage);
 }
