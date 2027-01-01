@@ -260,6 +260,14 @@ set in the Marvel Cinematic Universe. Spoilers for the cleared view.
   A space was left in 1974, because Akana sent the stonecutter home. Two later orders came back marked "early".
   In 2018, 116 names were put up on cards and not carved. In October 2023 each person took down their own.
 
+## Buttons and weather
+
+- Saint Orrin: count the party. The cleared view gives fourteen and then fifteen. The extra person is random each time, so that nobody can be identified.
+- Lantern Caves: take the night watch. The 4:00 a.m. entry is already written, in pencil.
+- Guidance: get an official explanation. Everything leads to the drainage, and the answers to further questions never end.
+- Weather: real readings from the National Weather Service, and fictional notes that depend on them. Nevada is loaded in the cleared view only.
+- Keep buttons rare, at most one set on a page, and never on the memorial wall.
+
 ## Records requests and reports
 
 - 2026 requests: 71 no matching record, 58 under review, 34 withheld, 1 referred to the Director. Total 164.

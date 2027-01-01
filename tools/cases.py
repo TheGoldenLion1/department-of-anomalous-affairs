@@ -319,6 +319,7 @@ PAPER={ # form, office, revised (public copy), revised (cleared copy)
 "staff-guidance":("DOA Form 4, Guidance","Public Information","2014","2014"),
 }
 # Evidence listed in each case file: (item, public description, cleared description)
+import interactive
 from hiddenfile import CLUES
 EXHIBITS={
 "cold-ferry":[
@@ -484,7 +485,7 @@ def layout(c,v,all_):
     <h2>Timeline</h2>
     <ol class="rows timeline">
 {chr(10).join(f'      <li><h3>{a}</h3><p>{b}</p></li>' for a,b in c["time"])}
-    </ol>{D("timeline")}{CT.readings(d,v)}{D("readings")}{CT.statement(d,v)}{CT.since(d,v)}{D("since")}{CT.rules(d,v)}
+    </ol>{D("timeline")}{interactive.play(c["slug"],v)}{CT.readings(d,v)}{D("readings")}{CT.statement(d,v)}{CT.since(d,v)}{D("since")}{CT.rules(d,v)}
     <h2>{v("Attachments","Evidence")}</h2>
     <ol class="rows exhibits">
 {chr(10).join(f'      <li><h3><span class="meta">Exhibit {"ABCDEFGH"[k]}</span>{a}</h3><p>{v(p,q)}</p></li>' for k,(a,p,q) in enumerate(EXHIBITS[c["slug"]]))}

@@ -586,6 +586,40 @@ html:not(.js) .nudge{display:none}
 .earned .badge{font-family:Merriweather,Georgia,serif;font-size:1.4rem;font-weight:700}
 .earned p{margin:0 0 .4rem}
 
+/* Buttons in the case files */
+.play{margin-top:1.25rem}
+.choices{display:flex;flex-wrap:wrap;gap:.6rem}
+.choice{font:inherit;min-height:44px;padding:.45rem .9rem;text-align:left;color:var(--text);background:none;border:1px solid var(--muted);border-radius:4px;cursor:pointer}
+.choice:hover{border-color:var(--text);text-decoration:underline;text-underline-offset:.18em}
+.choice[aria-pressed=true]{background:var(--button);color:var(--button-text);border-color:var(--button)}
+.play .button{margin-top:1rem}
+.play table[hidden],.play .result[hidden],.play .button[hidden],.play[hidden]{display:none}
+.play :is(th,td),.play :is(th,td):last-child{text-align:left}
+.answer:not(:empty){margin-top:1.25rem;padding-top:1rem;border-top:2px solid var(--text)}
+.answer .meta{margin:0}
+.answer .cause{margin:.1rem 0 .5rem;font-family:Merriweather,Georgia,serif;font-size:1.35rem;font-weight:700}
+
+/* Weather page */
+.wx-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;margin:0 0 1rem}
+.wx-pin{cursor:pointer}
+.wx-pin .hit{fill:transparent}
+.wx-pin rect{fill:#17212b;stroke:#fff;stroke-width:2}
+.wx-pin.on rect{fill:#7a4b00;stroke:var(--gold);stroke-width:5}
+.wx-pin text{font:800 30px "Public Sans",sans-serif;text-anchor:middle;fill:#fff}
+.wx-table :is(th,td),.wx-table :is(th,td):last-child{text-align:left}
+.wx-table .rowtext{display:block;font-weight:400;font-size:.94rem;color:var(--muted)}
+.wx-t{font-weight:700;white-space:nowrap}
+.wx-pick{font:inherit;font-weight:700;min-height:44px;padding:0;text-align:left;color:var(--link);background:none;border:0;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.wx-pick[aria-pressed=true]{color:var(--text);text-decoration-thickness:3px}
+#wx-panel{scroll-margin-top:1rem}
+#wx-panel .facts{grid-template-columns:1fr;margin:.75rem 0}
+#wx-panel h3{margin:1.5rem 0 0}
+.wx-note{font-family:Merriweather,Georgia,serif;line-height:1.6}
+.wx-ahead{list-style:none;margin:.5rem 0 0;padding:0}
+.wx-ahead li{padding:.6rem 0;border-bottom:1px solid var(--line)}
+@media(max-width:45rem){.wx-pin rect,.wx-pin text{transform:scale(1.25)}}
+@media(max-width:30rem){.wx-table :is(th,td){padding-left:.45rem;padding-right:.45rem}.wx-c{overflow-wrap:anywhere;hyphens:auto}}
+
 /* Paper: black text on white, with the seal and the fan fiction notices. No menus or buttons */
 @media print{
   html,html[data-view=cleared]{color-scheme:light;--page:#fff;--panel:#fff;--text:#000;--muted:#333;--line:#999;--link:#000;--accent:#000;--field:#fff}

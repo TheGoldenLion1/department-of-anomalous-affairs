@@ -18,6 +18,12 @@ const problems = [];
   await Promise.all([320, 390, 840, 1200].flatMap(width => ["public", "cleared"].map(async view => {
     const context = await browser.newContext({ viewport: { width, height: 800 } });
     await context.addInitScript(v => localStorage.setItem("doa-view", v), view);
+    // The weather page asks the National Weather Service for readings. Sample answers are used here.
+    await context.route("https://api.weather.gov/**", route => {
+      const q = value => ({ value, unitCode: "wmoUnit:degC" });
+      const reading = { properties: { timestamp: new Date().toISOString(), textDescription: "Thunderstorms and Heavy Rain", temperature: q(-23), windSpeed: { value: 40, unitCode: "wmoUnit:km_h-1" }, windDirection: q(225), relativeHumidity: q(80) } };
+      route.fulfill({ json: route.request().url().includes("/stations/") ? { features: [reading] } : { properties: { forecast: "https://api.weather.gov/forecast", periods: [{ name: "Tonight", temperature: 20, shortForecast: "Rain And Snow Likely" }] } } });
+    });
     const page = await context.newPage();
     page.on("pageerror", e => problems.push(`${page.url()}: ${e.message}`));
     for (const file of pages.filter(f => f !== "404.html")) { // 404.html uses the live address

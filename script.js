@@ -563,3 +563,207 @@ document.querySelectorAll("[data-ticks]").forEach(box => {
   box.addEventListener("change", show);
   show();
 });
+
+// Buttons in the case files. The words are in tools/interactive.py. Nothing is saved or sent.
+const make = (tag, text, className) => Object.assign(document.createElement(tag), { textContent: text ?? "", className: className ?? "" });
+const makeButton = (text, className) => Object.assign(make("button", text, className), { type: "button" });
+const shuffle = list => {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+};
+document.querySelectorAll("[data-party]").forEach(box => {
+  const { people, rounds } = JSON.parse(box.dataset.party);
+  let round = 0;
+  const start = focus => {
+    const { n, done, again } = rounds[round];
+    let counted = 0;
+    const list = make("div", "", "choices"), line = make("p", "No one has been counted yet.", "result");
+    line.setAttribute("role", "status");
+    shuffle(people).slice(0, n).forEach(name => {
+      const person = makeButton(name, "choice");
+      person.setAttribute("aria-pressed", "false");
+      person.addEventListener("click", () => {
+        if (person.getAttribute("aria-pressed") === "true") return;
+        person.setAttribute("aria-pressed", "true");
+        counted += 1;
+        line.textContent = counted < n ? `Counted so far: ${counted}.` : done;
+        if (counted < n) return;
+        const next = makeButton(again, "button");
+        next.addEventListener("click", () => { round = (round + 1) % rounds.length; start(true); });
+        box.append(next);
+      });
+      list.append(person);
+    });
+    box.replaceChildren(list, line);
+    if (focus) list.firstChild.focus();
+  };
+  start();
+});
+document.querySelectorAll("[data-watch]").forEach(box => {
+  const { rows, button, again, pencil } = JSON.parse(box.dataset.watch);
+  const start = () => {
+    const log = make("table"), body = make("tbody"), line = make("p", "", "result"), next = makeButton(button, "button");
+    log.innerHTML = '<thead><tr><th scope="col">Time</th><th scope="col">Entry</th><th scope="col">Initials</th></tr></thead>';
+    log.append(body); log.hidden = true; line.setAttribute("role", "status"); line.hidden = true;
+    let i = 0;
+    next.onclick = () => {
+      if (i === rows.length) { start(); box.querySelector("button").focus(); return; }
+      const [time, entry, said] = rows[i], row = make("tr", "", i === pencil ? "bypencil" : ""), head = make("th", time);
+      head.scope = "row";
+      row.append(head, make("td", entry), make("td", i === pencil ? "E.S." : "You"));
+      body.append(row);
+      log.hidden = line.hidden = false;
+      line.textContent = `${time} ${entry} ${said}`;
+      line.replaceChildren(Object.assign(make("span", `${time}: ${entry} `, "sr")), said);
+      if (++i === rows.length) next.textContent = again;
+    };
+    box.replaceChildren(log, line, next);
+  };
+  start();
+});
+document.querySelectorAll("[data-explain]").forEach(box => {
+  const { sights, drains } = JSON.parse(box.dataset.explain);
+  const answer = box.querySelector(".answer"), choices = [...box.querySelectorAll(".choice")];
+  const pair = ([pub, int]) => `<span class="pub">${pub}</span><span class="int"> ${int}</span>`;
+  box.hidden = false;
+  const more = makeButton("Ask another question", "button");
+  more.hidden = true;
+  box.append(more);
+  let asked = 0;
+  choices.forEach((choice, i) => choice.addEventListener("click", () => {
+    choices.forEach(c => c.setAttribute("aria-pressed", String(c === choice)));
+    const [cause, pub, int] = sights[i];
+    asked = 0;
+    answer.innerHTML = `<p class="meta">${pair(["Official explanation", "Official cause"])}</p><p class="cause">${cause}</p><p><strong class="int">Say: </strong>${pub}</p><p class="int"><strong>Then:</strong> ${int}</p>`;
+    more.hidden = false;
+  }));
+  more.addEventListener("click", () => {
+    const [pub, int] = drains[asked++ % drains.length];
+    answer.innerHTML = `<p class="meta">Further question ${asked}</p><p><strong class="int">Say: </strong>${pub}</p><p class="int"><strong>Then:</strong> ${int}</p>`;
+  });
+});
+
+// Weather page. Real readings from the National Weather Service, requested by the visitor's browser on this page only.
+// If this changes, update the privacy page (tools/policytext.py).
+const weatherPage = document.querySelector(".wxpage");
+if (weatherPage) {
+  const API = "https://api.weather.gov";
+  const el = id => weatherPage.querySelector(id);
+  const rows = [...weatherPage.querySelectorAll("[data-wx-row]")];
+  const sites = Object.fromEntries(rows.map(row => [row.dataset.wxRow, { row, ...JSON.parse(row.dataset.siteInfo) }]));
+  const status = el("#wx-status"), update = el("#wx-update"), detail = el("#wx-detail");
+  const cleared = () => root.dataset.view === "cleared";
+  const wanted = () => Object.values(sites).filter(site => !site.cleared || cleared());
+  const get = async path => {
+    const reply = await fetch(API + path, { signal: AbortSignal.timeout(15000) });
+    if (!reply.ok) throw new Error(`Weather service: ${reply.status}`);
+    return reply.json();
+  };
+  const number = q => typeof q?.value === "number" ? q.value : null;
+  const fahrenheit = q => { const n = number(q); return n === null ? null : Math.round(/degF/.test(q.unitCode) ? n : n * 9 / 5 + 32); };
+  const mph = q => { const n = number(q); return n === null ? null : Math.round(/m_s/.test(q.unitCode) ? n * 2.23694 : n * 0.621371); };
+  const degrees = n => n === null ? "Not reported" : `${n}°F`.replace("-", "−");
+  const clock = date => date.toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" }).replace("AM", "a.m.").replace("PM", "p.m.");
+  const compass = q => { const n = number(q); return n === null ? "" : ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"][Math.round(n / 45) % 8]; };
+  const wind = o => { const n = mph(o.windSpeed); return n === null ? "Not reported" : n === 0 ? "Calm" : `${n} mph${compass(o.windDirection) && ` from the ${compass(o.windDirection)}`}`; };
+  const isWet = text => /rain|drizzle|shower|snow|storm|sleet|hail/i.test(text || "");
+  const note = (site, o) => {
+    const t = fahrenheit(o.temperature);
+    return site.notes[isWet(o.textDescription) ? "wet" : t !== null && t <= 32 ? "cold" : (mph(o.windSpeed) ?? 0) >= 20 ? "wind" : "any"];
+  };
+  let chosen = null, running = false, loadedAt = null;
+  const paint = (key, site) => {
+    const o = site.now, t = o ? fahrenheit(o.temperature) : null;
+    site.row.querySelector(".wx-t").textContent = t === null ? "–" : `${t}°`.replace("-", "−");
+    site.row.querySelector(".wx-c").textContent = o ? o.textDescription || "Not reported" : site.failed ? "Not available" : "Loading";
+    weatherPage.querySelector(`[data-wx="${key}"] text`).textContent = t === null ? "–" : `${t}°`.replace("-", "−");
+  };
+  const load = async () => {
+    if (running) return;
+    running = true;
+    update.disabled = true;
+    status.textContent = "Loading readings from the National Weather Service.";
+    await Promise.all(Object.entries(sites).filter(([, site]) => wanted().includes(site)).map(async ([key, site]) => {
+      try {
+        // Some reports leave out the temperature, so the newest one that has it is used.
+        const list = (await get(`/stations/${site.station}/observations?limit=12`)).features.map(f => f.properties);
+        site.now = list.find(o => number(o.temperature) !== null) ?? list[0];
+        site.failed = !site.now;
+      } catch { site.failed = true; }
+      paint(key, site);
+    }));
+    running = false;
+    update.disabled = false;
+    loadedAt = Date.now();
+    const good = wanted().filter(site => !site.failed).length;
+    status.textContent = good ? `Updated ${clock(new Date()).replace(/\.$/, "")}. ${good === wanted().length ? "All stations reporting." : `${good} of ${wanted().length} stations reporting.`}`
+      : "The National Weather Service could not be reached. Please try again in a few minutes.";
+    if (wanted().some(site => !site.now && !site.failed)) load(); // the view was changed while loading
+    else if (chosen) show(chosen);
+  };
+  const fact = (label, value) => { const d = make("div"); d.append(make("dt", label), make("dd", value)); return d; };
+  const show = async key => {
+    const site = sites[key];
+    chosen = key;
+    weatherPage.querySelectorAll(".wx-pick").forEach(b => b.setAttribute("aria-pressed", String(b.closest("tr") === site.row)));
+    weatherPage.querySelectorAll("[data-wx]").forEach(pin => pin.classList.toggle("on", pin.dataset.wx === key));
+    el("#wx-title").textContent = site.name;
+    el("#wx-state").textContent = site.state;
+    const o = site.now;
+    if (!o) { detail.replaceChildren(make("p", site.failed ? "This station is not available at the moment." : "Loading.")); return; }
+    const facts = make("dl", "", "facts"), past = make("div"), ahead = make("div");
+    facts.append(fact("Temperature", degrees(fahrenheit(o.temperature))), fact("Conditions", o.textDescription || "Not reported"), fact("Wind", wind(o)),
+      fact("Humidity", number(o.relativeHumidity) === null ? "Not reported" : `${Math.round(o.relativeHumidity.value)}%`), fact("Measured at", site.where), fact("Your local time of reading", clock(new Date(o.timestamp))));
+    past.append(make("p", "Loading the last 24 hours and the forecast."));
+    detail.replaceChildren(make("p", note(site, o), "int wx-note"), facts, past, ahead);
+    const since = new Date(Date.now() - 86400000).toISOString().slice(0, 19) + "Z";
+    const [history, forecast] = await Promise.allSettled([
+      get(`/stations/${site.station}/observations?start=${encodeURIComponent(since)}&limit=300`),
+      get(`/points/${site.lat},${site.lon}`).then(p => get(new URL(p.properties.forecast).pathname))
+    ]);
+    if (chosen !== key || !past.isConnected) return;
+    past.replaceChildren(make("h3", "Last 24 hours"));
+    const records = history.status === "fulfilled" ? history.value.features.map(f => f.properties) : [];
+    const temps = records.map(r => fahrenheit(r.temperature)).filter(n => n !== null);
+    if (temps.length) {
+      const day = make("dl", "", "facts");
+      const winds = records.flatMap(r => [mph(r.windSpeed), mph(r.windGust)]).filter(n => n !== null);
+      day.append(fact("Highest", degrees(Math.max(...temps))), fact("Lowest", degrees(Math.min(...temps))), fact("Strongest wind", winds.length ? `${Math.max(...winds)} mph` : "Not reported"), fact("Reports", String(temps.length)));
+      past.append(day);
+    } else past.append(make("p", "No records are available for this period."));
+    ahead.replaceChildren(make("h3", "Forecast"));
+    const periods = forecast.status === "fulfilled" ? forecast.value.properties.periods.slice(0, 4) : [];
+    if (periods.length) {
+      const list = make("ul", "", "wx-ahead");
+      periods.forEach(p => { const li = make("li"); li.append(make("strong", p.name), ` ${p.temperature}°. ${p.shortForecast}.`); list.append(li); });
+      ahead.append(list);
+      if (key === "tamsen-ridge") ahead.append(make("p", "The lookout gave the same forecast, one day earlier and in a nicer voice.", "int"));
+    } else ahead.append(make("p", "The forecast is not available at the moment."));
+  };
+  const pick = key => {
+    show(key);
+    const panel = el("#wx-panel");
+    if (panel.getBoundingClientRect().top > innerHeight * .6) panel.scrollIntoView();
+  };
+  rows.forEach(row => row.querySelector(".wx-pick").addEventListener("click", () => pick(row.dataset.wxRow)));
+  weatherPage.querySelectorAll("[data-wx]").forEach(pin => pin.addEventListener("click", () => pick(pin.dataset.wx)));
+  update.hidden = false;
+  update.addEventListener("click", load);
+  viewButton.addEventListener("click", () => {
+    if (chosen && sites[chosen].cleared && !cleared()) {
+      chosen = null;
+      el("#wx-title").textContent = "Select an area";
+      el("#wx-state").textContent = "";
+      detail.replaceChildren(make("p", "Select an area in the list or on the map."));
+    }
+    if (loadedAt && wanted().some(site => !site.now)) load();
+  });
+  // Nothing is requested until the page is on the screen. This matters for the single-file copy, which holds every page.
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    load();
+    setInterval(() => { if (!document.hidden && weatherPage.offsetParent) load(); }, 15 * 60000);
+  }).observe(weatherPage);
+}

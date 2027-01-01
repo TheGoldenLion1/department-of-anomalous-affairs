@@ -33,6 +33,9 @@ from the `main` branch. No installs are needed.
 - `tools/handbooktext.py`: the guidance under each rule, and the opening and closing sections
 - `tools/join.py`: the Join page. Never add an application form or contact details, and keep the note at the top
 - `tools/conditions.py`: the current conditions page. The date, season and nightly lines change by themselves (`showConditions` in `script.js`)
+- `tools/weather.py`: the weather page. The readings are real and come from the National Weather Service (`api.weather.gov`, free, no key).
+  `script.js` loads them in the visitor's browser. If the source changes, update the privacy page
+- `tools/interactive.py`: the buttons in the Saint Orrin, Lantern Caves and Guidance case files
 - `tools/junior.py`: the Junior Ranger page. The advice on getting lost is real, so keep it correct. Never collect anything from children
 - `tools/memorial.py`: the memorial wall. The names are ordinary and the same in both views. Keep them that way
 - `tools/layout.py`: the frame that these three pages share

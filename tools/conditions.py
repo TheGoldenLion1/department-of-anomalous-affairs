@@ -85,7 +85,7 @@ def page(v):
       {rows(BEFORE)}
       <h2 id="how">How this page is prepared</h2>
       {rows(HOW)}
-      <p>{v('For longer closures, read the <a href="notices.html">notices</a>. This page is part of a work of fiction and should not be used to plan a real trip.','For anything that could not be said in one line, read the <a href="notices.html">alerts</a>. This page is part of a work of fiction and should not be used to plan a real trip.')}</p>'''
+      <p>{v('For longer closures, read the <a href="notices.html">notices</a>. For temperatures and forecasts, see <a href="weather.html">Weather</a>. This page is part of a work of fiction and should not be used to plan a real trip.','For anything that could not be said in one line, read the <a href="notices.html">alerts</a>. For real temperatures, see <a href="weather.html">Weather</a>. This page is part of a work of fiction and should not be used to plan a real trip.')}</p>'''
     return frame(v,("map.html","Map"),"Current conditions","Current conditions",("Roads, trails and weather at areas managed by the Department.","What each site was doing when the night crew went home."),
      "At a glance",[("Updated","Every morning","Every morning, by whoever is still awake"),("Areas listed","13","14"),("Closed","1","1. It is the one that is counting"),("Prepared by","Public Information","Public Information, from the night crews")],
      [("conditions-today",v("Conditions today","Night report")),("levels","What the labels mean"),("before","Before you set out"),("how","How this page is prepared")],body,"conditionspage")
