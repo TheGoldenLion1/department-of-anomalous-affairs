@@ -559,6 +559,10 @@ html:not(.js) .nudge{display:none}
 .igpage .actions td{white-space:nowrap}
 .igpage .findings p+p{margin-top:.5rem}
 
+.talk p{margin:0 0 .9rem}
+.talk em{color:var(--muted)}
+.oralpage .after{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+
 /* Paper: black text on white, with the seal and the fan fiction notices. No menus or buttons */
 @media print{
   html,html[data-view=cleared]{color-scheme:light;--page:#fff;--panel:#fff;--text:#000;--muted:#333;--line:#999;--link:#000;--accent:#000;--field:#fff}

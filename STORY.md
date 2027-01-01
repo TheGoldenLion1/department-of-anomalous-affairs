@@ -239,6 +239,15 @@ set in the Marvel Cinematic Universe. Spoilers for the cleared view.
 - Denise Fowler talked to Frost about drainage for fifty minutes. It worked, and Frost noticed it working.
 - The cleared cost table is one dollar too high: a silver dollar keeps turning up beside the tea.
 
+## Oral history
+
+- Thomas Akana, 98, was recorded at home in southern New Mexico by Josie Ortega on December 6, 2026. Akana served from 1949 to 1989, grew up on a fishing boat in Hilo and is blunt.
+- The secret: at nine o'clock on May 10, 1974, Edith came to Akana's door and borrowed a lamp. Akana had called off the survey, knew what it was for and lent it anyway.
+  The last thing Akana said to her was "Take your time." The lamp is not on the sign-out sheet, and nobody had ever asked.
+- It was Akana's father's lamp, with a handle wrapped in fishing line. It is the lamp in the September 2026 photograph. Akana recognizes the lamp, and nobody says who is holding it.
+- One pull on a line means hello. Two means bring me up. Edith has never given two. Keep that for the bigger ending.
+- Josie read the interview aloud at the gate on December 8. The answer was one pull, and a very long one.
+
 ## Records requests and reports
 
 - 2026 requests: 71 no matching record, 58 under review, 34 withheld, 1 referred to the Director. Total 164.

@@ -5,7 +5,7 @@ Run after build.py: python3 tools/onefile.py (needs Pillow)
 import re,base64,io,os,glob
 from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/"; rd=lambda f:open(R+f).read()
-h=rd("index.html"); pages=["index","about","staff","records","map","notices","report","annual-report","inspector-general","join","interagency","handbook","privacy","accessibility","records-requests","search"]+sorted(os.path.basename(f)[:-5] for f in glob.glob(R+"case-*.html")+glob.glob(R+"office-*.html")+glob.glob(R+"file-*.html"))
+h=rd("index.html"); pages=["index","about","staff","records","map","notices","report","annual-report","inspector-general","join","interagency","oral-history","handbook","privacy","accessibility","records-requests","search"]+sorted(os.path.basename(f)[:-5] for f in glob.glob(R+"case-*.html")+glob.glob(R+"office-*.html")+glob.glob(R+"file-*.html"))
 body="".join(f'<div data-page="{p}"{"" if p=="index" else " hidden"}>'+re.search(r'<main id="main">(.*?)</main>',rd(p+".html"),re.S)[1]+'</div>' for p in pages)
 h=re.sub(r'(<main id="main">).*?(</main>)',lambda m:m[1]+body+m[2],h,flags=re.S)
 router='''
@@ -21,7 +21,7 @@ document.addEventListener("click",e=>{
   if(m[1]){
     root.classList.remove("show-search");
     document.querySelectorAll("[data-page]").forEach(p=>p.hidden=p.dataset.page!==m[1]);
-    const top=(/^(case-|annual-|inspector-|interagency|handbook|records-requests)/.test(m[1])?"records.html":/^office-/.test(m[1])?"about.html#offices":/^staff/.test(m[1])?"about.html":m[1]+".html");
+    const top=(/^(case-|annual-|inspector-|interagency|oral-|handbook|records-requests)/.test(m[1])?"records.html":/^office-/.test(m[1])?"about.html#offices":/^staff/.test(m[1])?"about.html":m[1]+".html");
     document.querySelectorAll("#menu-links>li").forEach(li=>{const here=li.firstElementChild.getAttribute("href")===top;li.querySelectorAll("a").forEach((n,i)=>{const h=n.getAttribute("href");here&&(i===0||h===m[1]+".html"&&h!==top)?n.setAttribute("aria-current","page"):n.removeAttribute("aria-current")})});
     scrollTo(0,0);
   }
