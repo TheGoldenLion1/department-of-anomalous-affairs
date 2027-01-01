@@ -707,16 +707,19 @@ if (weatherPage) {
     const site = sites[key];
     chosen = key;
     weatherPage.querySelectorAll(".wx-pick").forEach(b => b.setAttribute("aria-pressed", String(b.closest("tr") === site.row)));
+    rows.forEach(row => row.classList.toggle("on", row === site.row));
     weatherPage.querySelectorAll("[data-wx]").forEach(pin => pin.classList.toggle("on", pin.dataset.wx === key));
     el("#wx-title").textContent = site.name;
     el("#wx-state").textContent = site.state;
     const o = site.now;
     if (!o) { detail.replaceChildren(make("p", site.failed ? "This station is not available at the moment." : "Loading.")); return; }
     const facts = make("dl", "", "facts"), past = make("div"), ahead = make("div");
-    facts.append(fact("Temperature", degrees(fahrenheit(o.temperature))), fact("Conditions", o.textDescription || "Not reported"), fact("Wind", wind(o)),
-      fact("Humidity", number(o.relativeHumidity) === null ? "Not reported" : `${Math.round(o.relativeHumidity.value)}%`), fact("Measured at", site.where), fact("Your local time of reading", clock(new Date(o.timestamp))));
+    const now = make("p", "", "wx-now");
+    now.append(make("strong", degrees(fahrenheit(o.temperature))), ` ${o.textDescription || "Conditions not reported"}`);
+    facts.append(fact("Wind", wind(o)),
+      fact("Humidity", number(o.relativeHumidity) === null ? "Not reported" : `${Math.round(o.relativeHumidity.value)}%`), fact("Measured at", site.where), fact("Reported", clock(new Date(o.timestamp))));
     past.append(make("p", "Loading the last 24 hours and the forecast."));
-    detail.replaceChildren(make("p", note(site, o), "int wx-note"), facts, past, ahead);
+    detail.replaceChildren(now, make("p", note(site, o), "int wx-note"), facts, past, ahead);
     const since = new Date(Date.now() - 86400000).toISOString().slice(0, 19) + "Z";
     const [history, forecast] = await Promise.allSettled([
       get(`/stations/${site.station}/observations?start=${encodeURIComponent(since)}&limit=300`),
@@ -736,7 +739,7 @@ if (weatherPage) {
     const periods = forecast.status === "fulfilled" ? forecast.value.properties.periods.slice(0, 4) : [];
     if (periods.length) {
       const list = make("ul", "", "wx-ahead");
-      periods.forEach(p => { const li = make("li"); li.append(make("strong", p.name), ` ${p.temperature}°. ${p.shortForecast}.`); list.append(li); });
+      periods.forEach(p => { const li = make("li"); li.append(make("strong", p.name), " ", make("span", p.shortForecast), " ", make("b", `${p.temperature}°`.replace("-", "−"))); list.append(li); });
       ahead.append(list);
       if (key === "tamsen-ridge") ahead.append(make("p", "The lookout gave the same forecast, one day earlier and in a nicer voice.", "int"));
     } else ahead.append(make("p", "The forecast is not available at the moment."));
@@ -752,6 +755,7 @@ if (weatherPage) {
   update.addEventListener("click", load);
   viewButton.addEventListener("click", () => {
     if (chosen && sites[chosen].cleared && !cleared()) {
+      sites[chosen].row.classList.remove("on");
       chosen = null;
       el("#wx-title").textContent = "Select an area";
       el("#wx-state").textContent = "";

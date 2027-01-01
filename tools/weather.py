@@ -32,9 +32,9 @@ def page(v):
         x,y=M.G["pts"][k]; i="" if p else " int"
         data=html.escape(json.dumps(dict(name=n,state=s,station=st,where=where,lat=lat,lon=lon,notes=notes,cleared=not p),ensure_ascii=False))
         pins+=f'''
-        <g class="wx-pin{i}" data-wx="{k}" transform="translate({x} {y})" aria-hidden="true"><circle class="hit" r="50"/><rect x="-37" y="-24" width="74" height="48" rx="6"/><text y="11">–</text></g>'''
+        <g class="wx-pin{i}" data-wx="{k}" transform="translate({x} {y})" aria-hidden="true"><circle class="hit" r="50"/><rect x="-37" y="-24" width="74" height="48" rx="14"/><text y="11">–</text></g>'''
         rows+=f'''
-          <tr{' class="int"' if i else ""} data-wx-row="{k}" data-site-info="{data}"><th scope="row"><button type="button" class="wx-pick" aria-pressed="false">{n}</button><span class="rowtext">{s}</span></th><td class="wx-t">–</td><td class="wx-c">Waiting</td></tr>'''
+          <tr{' class="int"' if i else ""} data-wx-row="{k}" data-site-info="{data}"><th scope="row"><button type="button" class="wx-pick" aria-pressed="false">{n}</button><span class="rowtext">{s}</span></th><td class="wx-c">Waiting</td><td class="wx-t">–</td></tr>'''
     about="".join(f"<li><h3>{a}</h3><p>{v(p,i)}</p></li>" for a,p,i in ABOUT)
     return f'''
 <section class="pagehead">
@@ -46,15 +46,15 @@ def page(v):
 <section class="wxpage">
   <div class="wrap map-wrap">
     <div>
-      <p class="wx-bar"><span id="wx-status" role="status">Loading readings. If this message does not change in a few seconds, please reload the page.</span> <button type="button" class="button" id="wx-update" hidden>Update now</button></p>
+      <p class="wx-bar"><span id="wx-status" role="status">Loading readings. If this message does not change in a few seconds, please reload the page.</span> <button type="button" id="wx-update" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.7-4M13.5 1.5v3h-3"/></svg>Update</button></p>
       <noscript><p>The readings need JavaScript. Real forecasts are available at <a href="https://www.weather.gov/">weather.gov</a>.</p></noscript>
       <svg class="map-svg" viewBox="0 0 975 610" aria-hidden="true">
         <path class="map-land" d="{M.G["land"]}"/>
         <path class="map-lines" d="{M.G["lines"]}"/>{pins}
       </svg>
-      <p class="meta">Temperatures are in degrees Fahrenheit. Select an area for the last 24 hours and the forecast.</p>
+      <p class="meta">Degrees Fahrenheit. Select an area to see its last 24 hours and forecast.</p>
       <table class="wx-table">
-        <thead><tr><th scope="col">Area</th><th scope="col">Now</th><th scope="col">Conditions</th></tr></thead>
+        <thead><tr><th scope="col">Area</th><th scope="col">Conditions</th><th scope="col">Now</th></tr></thead>
         <tbody>{rows}
         </tbody>
       </table>
